@@ -139,7 +139,7 @@ h2.sec{font-size:17px;font-weight:800;margin:22px 0 4px}
     <button class="tile m" data-adk="s"><svg class="girih" aria-hidden="true"><defs><pattern id="gr2" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M32 6l7 12 13-2-2 13 12 7-12 7 2 13-13-2-7 12-7-12-13 2 2-13-12-7 12-7-2-13 13 2z M32 22l4 6 7-1-1 7 6 4-6 4 1 7-7-1-4 6-4-6-7 1 1-7-6-4 6-4-1-7 7 1z" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#gr2)"/></svg><span class="em">☀</span><b>Азкори субҳ</b><span id="cntS"></span></button>
     <button class="tile e" data-adk="m"><svg class="girih" aria-hidden="true"><defs><pattern id="gr3" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M32 6l7 12 13-2-2 13 12 7-12 7 2 13-13-2-7 12-7-12-13 2 2-13-12-7 12-7-2-13 13 2z M32 22l4 6 7-1-1 7 6 4-6 4 1 7-7-1-4 6-4-6-7 1 1-7-6-4 6-4-1-7 7 1z" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#gr3)"/></svg><span class="em">☾</span><b>Азкори шом</b><span id="cntM"></span></button>
   </div>
-  <button class="fzcard" id="fzHome"><span class="fzi">✧</span><span class="tx"><b>Фазилати зикр ва дуо</b><span>Оятҳо ва ҳадисҳои саҳеҳ</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
+  <button class="fzcard" id="fzHome"><span class="fzi">✧</span><span class="tx"><b>Фазилати зикр ва дуо</b><span>Оятҳо, ҳадисҳо ва шарҳи онҳо</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
   <h2 class="sec">Бахшҳо</h2>
   <div class="grid" id="homeCats"></div>
   </div>
@@ -213,7 +213,7 @@ h2.sec{font-size:17px;font-weight:800;margin:22px 0 4px}
 .fzit .ar{font-size:calc(var(--arfs,28px) * .82)}
 .fzit .tgt{line-height:1.75;margin-top:10px}
 .fzit .src{margin-top:10px;font-size:13.5px;color:var(--mute)}
-.fzit .fadl{margin-top:12px}
+.fzsh{margin-top:14px;background:var(--soft);border-radius:16px;padding:12px 14px;line-height:1.7;border-inline-start:3px solid var(--gold)}.fzshh{font-weight:800;color:var(--gold);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
 </style>
 <section id="v-fazl" class="view hide">
   <div class="bar"><button class="back" id="fzBack" aria-label="Бозгашт"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><h1>Фазилати зикр ва дуо</h1></div>
@@ -251,7 +251,7 @@ h2.sec{font-size:17px;font-weight:800;margin:22px 0 4px}
     <h2 class="sec">Дӯстдоштаҳо</h2><div class="rows" id="favRows"></div>
     <h2 class="sec">Маълумот</h2>
     <div class="rows">
-      <button class="rowi" id="fzMe"><span class="num" style="color:var(--gold)">✧</span><span class="tx"><b>Фазилати зикр ва дуо</b><span>Оятҳо ва ҳадисҳои саҳеҳ</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
+      <button class="rowi" id="fzMe"><span class="num" style="color:var(--gold)">✧</span><span class="tx"><b>Фазилати зикр ва дуо</b><span>Оятҳо, ҳадисҳо ва шарҳи онҳо</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
       <button class="rowi" data-info="adab"><span class="num">1</span><span class="tx"><b>Одоби дуо</b><span>Чӣ гуна дуо кунем</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
       <button class="rowi" data-info="times"><span class="num">2</span><span class="tx"><b>Вақтҳои иҷобати дуо</b><span>Кай дуо зудтар қабул мешавад</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
       <button class="rowi" data-info="warn"><span class="num">3</span><span class="tx"><b>Огоҳӣ</b><span>Дуоҳои беасос ва бидъат</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
@@ -460,6 +460,7 @@ function drawDua(){const d=curDua,ev=ctx.adk==='m'||(!ctx.adk&&d.arM&&isEvening(
     ${S.tg&&tg?`<div class="blk">Тарҷума</div><div class="tgt">${nl(tg)}</div>`:''}
     ${d.fadl?`<div class="fadl"><b>Фазилат:</b> ${esc(d.fadl)}</div>`:''}
     <div class="src">${d.n>1?`<div><b>Шумор:</b> ${d.n} бор</div>`:''}${d.src?`<div><b>Манбаъ:</b> ${esc(d.src)}</div>`:''}${d.grade?`<div><span class="grade">${esc(d.grade)}</span></div>`:''}</div>
+    ${d.sh?`<div class="fzsh"><div class="fzshh">Шарҳ</div>${nl(d.sh)}</div>`:''}
     ${d.arM&&!ctx.adk?`<details style="margin-top:14px"><summary style="cursor:pointer;color:var(--pri);font-weight:700">${ev?'Шакли субҳ':'Шакли шом'}</summary><div class="ar" style="margin-top:8px">${nl(ev?d.ar:d.arM)}</div>${S.tr?`<div class="trl">${nl((ev?d.tr:d.trM)||'')}</div>`:''}${S.tg?`<div class="tgt">${nl((ev?d.tg:d.tgM)||'')}</div>`:''}</details>`:''}
     ${counter}</div>
     <div class="acts"><button id="aLearn" class="${learned.has(d.id)?'on':''}">${learned.has(d.id)?'✓ Ёд гирифтам':'Ёд гирифтам'}</button><button id="aFav" class="${fav.has(d.id)?'on':''}" aria-label="Дӯстдошта">♥</button><button id="aMemo" class="${memo?'on':''}">Аз ёд</button><button id="aShare" aria-label="Мубодила">⤴</button></div>
@@ -496,7 +497,7 @@ function drawFazl(){const S=FZ.secs;
   $('#fzTabs').innerHTML=S.map((x,i)=>`<button data-i="${i}" class="${i===fzCur?'on':''}">${esc(x.title)}</button>`).join('');
   $$('#fzTabs button').forEach(b=>b.onclick=()=>{fzCur=+b.dataset.i;drawFazl();scrollTo(0,0)});
   const c=S[fzCur];
-  $('#fzBody').innerHTML=`<div class="fzsec"><span class="fzi">${esc(c.icon||'✧')}</span><div><b>${esc(c.title)}</b><span>${esc(c.sub||'')}</span></div></div><div class="fzlist">`+c.items.map(x=>`<div class="page fzit"><h3>${esc(x.t)}</h3><div class="ar">${nl(x.ar)}</div><div class="tgt">${nl(x.tg)}</div>${x.k?`<div class="fadl"><b>Нукта:</b> ${esc(x.k)}</div>`:''}<div class="src"><b>Манбаъ:</b> ${esc(x.src)}</div></div>`).join('')+`</div>`+(fzCur<S.length-1?`<div class="pn"><span></span><button class="btn gold sm" id="fzNext">${esc(S[fzCur+1].title)} →</button></div>`:'');
+  $('#fzBody').innerHTML=`<div class="fzsec"><span class="fzi">${esc(c.icon||'✧')}</span><div><b>${esc(c.title)}</b><span>${esc(c.sub||'')}</span></div></div><div class="fzlist">`+c.items.map(x=>`<div class="page fzit"><h3>${esc(x.t)}</h3>${x.ar?`<div class="ar">${nl(x.ar)}</div>`:''}<div class="tgt">${nl(x.tg)}</div><div class="src"><b>Манбаъ:</b> ${esc(x.src)}</div>${x.sh?`<div class="fzsh"><div class="fzshh">Шарҳ</div>${nl(x.sh)}</div>`:''}</div>`).join('')+`</div>`+(fzCur<S.length-1?`<div class="pn"><span></span><button class="btn gold sm" id="fzNext">${esc(S[fzCur+1].title)} →</button></div>`:'');
   const n=$('#fzNext');if(n)n.onclick=()=>{fzCur++;drawFazl();scrollTo(0,0)}}
 $('#fzHome').onclick=()=>openFazl('home');$('#fzMe').onclick=()=>openFazl('me');
 $('#fzBack').onclick=()=>go(fzFrom);
@@ -609,7 +610,7 @@ function drawAdmin(){
       $('#srows').innerHTML=L.length?L.map(x=>`<div class="rowi"><span class="tx"><b>${esc(x.title)}</b><span>${esc(x.src||'')}</span></span><span class="acts2"><button class="mini" data-view="${esc(x.id)}" aria-label="Дидан">👁</button><button class="mini go" data-acc="${esc(x.id)}" aria-label="Қабул">+</button></span></div>`).join(''):'<div class="empty">Ҳамаи пешниҳодҳо дар сайт ҳастанд.</div>';
       $$('[data-acc]').forEach(b=>b.onclick=()=>{accept(b.dataset.acc);draw()});
       $$('[data-view]').forEach(b=>b.onclick=()=>{const s=SUGG.items.find(x=>x.id===b.dataset.view);
-        openSheet(`<h2 style="margin-top:0">${esc(s.title)}</h2><div class="page"><div class="ar">${nl(s.ar)}</div><div class="blk">Талаффуз</div><div class="trl">${nl(s.tr||'')}</div><div class="blk">Тарҷума</div><div class="tgt">${nl(s.tg||'')}</div>${s.fadl?`<div class="fadl"><b>Фазилат:</b> ${esc(s.fadl)}</div>`:''}<div class="src"><div><b>Манбаъ:</b> ${esc(s.src||'—')}</div>${s.grade?`<div><span class="grade">${esc(s.grade)}</span></div>`:''}</div></div>
+        openSheet(`<h2 style="margin-top:0">${esc(s.title)}</h2><div class="page"><div class="ar">${nl(s.ar)}</div><div class="blk">Талаффуз</div><div class="trl">${nl(s.tr||'')}</div><div class="blk">Тарҷума</div><div class="tgt">${nl(s.tg||'')}</div>${s.fadl?`<div class="fadl"><b>Фазилат:</b> ${esc(s.fadl)}</div>`:''}<div class="src"><div><b>Манбаъ:</b> ${esc(s.src||'—')}</div>${s.grade?`<div><span class="grade">${esc(s.grade)}</span></div>`:''}</div>${s.sh?`<div class="fzsh"><div class="fzshh">Шарҳ</div>${nl(s.sh)}</div>`:''}</div>
           <div style="display:flex;gap:10px;margin-top:12px"><button class="btn" id="svAcc" style="flex:1">+ Илова ба сайт</button><button class="btn ghost" id="svEd">Таҳрир</button></div>`);
         $('#svAcc').onclick=()=>{closeSheet();accept(s.id);draw()};$('#svEd').onclick=()=>{closeSheet();openEditor(JSON.parse(JSON.stringify(s)),true)}})};
     bindTools(draw);draw();
@@ -649,7 +650,8 @@ function openEditor(d,isNew){edNew=!!isNew||!d;ED=d?JSON.parse(JSON.stringify(d)
   <div class="card2"><h3>Манбаъ ва фазилат</h3>
     ${f('src','Манбаъ','Бухорӣ 6306, Муслим 2723 ё Қуръон, Бақара 2:201')}
     ${f('grade','Дараҷа (агар дар китоб ёфт шавад)','Саҳеҳ (Бухорӣ)')}
-    ${f('fadl','Фазилат (ихтиёрӣ)','',1)}</div>
+    ${f('fadl','Фазилат (ихтиёрӣ)','',1)}
+    ${f('sh','Шарҳ (ихтиёрӣ)','',1)}</div>
   <details class="card2" ${ED.arM?'open':''}><summary style="cursor:pointer;font-weight:800;color:var(--gold);font-size:13px;letter-spacing:.06em">ШАКЛИ ШОМ (агар фарқ кунад)</summary>
     ${f('arM','Арабӣ (шом)','',1,'ar')}${f('trM','Талаффуз (шом)','',1)}${f('tgM','Тарҷума (шом)','',1)}</details>
   <div class="save">${byId(ED.id)?'<button class="btn ghost" id="edDel" style="color:#d9443a;flex:0 0 auto">🗑 Нест</button>':''}<button class="btn ghost" id="edPrev">Пешнамоиш</button><button class="btn" id="edSave">Сабт</button></div>`;
@@ -672,7 +674,7 @@ async function toggleRec(){const b=$('#recBtn');
     mediaRec.start();b.textContent='■ Бас';$('#recInfo').innerHTML='<span class="recdot"></span> сабт мешавад…'}
   catch(e){toast('Микрофон кушода нашуд')}}
 function collect(){const v=k=>($('#f_'+k)?.value||'').trim();if(!v('title')||!v('ar')){toast('Сарлавҳа ва матни арабӣ лозим аст');return null}
-  const o={id:ED.id,cat:v('cat'),title:v('title'),ar:v('ar'),tr:v('tr'),tg:v('tg'),n:Math.max(1,parseInt($('#f_n').value,10)||1),when:$('#f_when').value,src:v('src'),grade:v('grade'),fadl:v('fadl'),daily:$('#f_daily').checked};
+  const o={id:ED.id,cat:v('cat'),title:v('title'),ar:v('ar'),tr:v('tr'),tg:v('tg'),n:Math.max(1,parseInt($('#f_n').value,10)||1),when:$('#f_when').value,src:v('src'),grade:v('grade'),fadl:v('fadl'),daily:$('#f_daily').checked};if(v('sh'))o.sh=v('sh');
   for(const k of['arM','trM','tgM'])if(v(k))o[k]=v(k);
   if(ED.audio&&!$('#f_noaud')?.checked)o.audio=ED.audio;return o}
 async function saveEditor(){const o=collect();if(!o)return;const b=$('#edSave');b.disabled=true;
