@@ -139,6 +139,7 @@ h2.sec{font-size:17px;font-weight:800;margin:22px 0 4px}
     <button class="tile m" data-adk="s"><svg class="girih" aria-hidden="true"><defs><pattern id="gr2" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M32 6l7 12 13-2-2 13 12 7-12 7 2 13-13-2-7 12-7-12-13 2 2-13-12-7 12-7-2-13 13 2z M32 22l4 6 7-1-1 7 6 4-6 4 1 7-7-1-4 6-4-6-7 1 1-7-6-4 6-4-1-7 7 1z" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#gr2)"/></svg><span class="em">☀</span><b>Азкори субҳ</b><span id="cntS"></span></button>
     <button class="tile e" data-adk="m"><svg class="girih" aria-hidden="true"><defs><pattern id="gr3" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M32 6l7 12 13-2-2 13 12 7-12 7 2 13-13-2-7 12-7-12-13 2 2-13-12-7 12-7-2-13 13 2z M32 22l4 6 7-1-1 7 6 4-6 4 1 7-7-1-4 6-4-6-7 1 1-7-6-4 6-4-1-7 7 1z" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#gr3)"/></svg><span class="em">☾</span><b>Азкори шом</b><span id="cntM"></span></button>
   </div>
+  <button class="fzcard" id="fzHome"><span class="fzi">✧</span><span class="tx"><b>Фазилати зикр ва дуо</b><span>Оятҳо ва ҳадисҳои саҳеҳ</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
   <h2 class="sec">Бахшҳо</h2>
   <div class="grid" id="homeCats"></div>
   </div>
@@ -193,6 +194,32 @@ h2.sec{font-size:17px;font-weight:800;margin:22px 0 4px}
   <div class="wrap" id="duaBody"></div>
 </section>
 
+<!-- ===== FAZL ===== -->
+<style>
+.fzcard{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 4px;padding:16px;border-radius:20px;cursor:pointer;text-align:left;color:#eef2ff;border:1px solid rgba(226,188,99,.45);background:radial-gradient(120% 120% at 0 0,#2a4196 0,#1c2e6e 55%,#0e1840 100%);box-shadow:var(--sh);font:inherit}
+.fzcard .fzi{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:12px;border:1.5px solid #e2bc63;color:#f3d98a;font-size:22px}
+.fzcard .tx{flex:1;display:grid}.fzcard .tx b{font-size:17px;color:#fff}.fzcard .tx span{font-size:13.5px;color:#c9d3f2}
+.fzcard .chev svg{width:22px;height:22px;fill:none;stroke:#f3d98a;stroke-width:2}
+.fzhead{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.fzhead::-webkit-scrollbar{display:none}
+.fzhead button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px/1.2 inherit;cursor:pointer}
+.fzhead button.on{background:var(--lapis);color:#fff;border-color:var(--gold)}
+.fzsec{margin:6px 0 2px;display:flex;align-items:center;gap:10px}.fzsec .fzi{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--lapis);color:#f3d98a;border:1.5px solid #e2bc63;font-size:18px;flex:none}
+.fzsec b{display:block;font-size:19px}.fzsec span{color:var(--mute);font-size:13.5px}
+.fzlist{counter-reset:fz}
+.fzit{margin-top:14px}
+.fzit h3{margin:4px 0 10px;font-size:16.5px;color:var(--pri);display:flex;gap:8px;align-items:baseline}
+.fzit h3::before{content:counter(fz);counter-increment:fz;flex:none;min-width:24px;height:24px;border-radius:7px;background:var(--soft);color:var(--gold);font-size:13px;display:grid;place-items:center}
+.fzit .ar{font-size:calc(var(--arfs,28px) * .82)}
+.fzit .tgt{line-height:1.75;margin-top:10px}
+.fzit .src{margin-top:10px;font-size:13.5px;color:var(--mute)}
+.fzit .fadl{margin-top:12px}
+</style>
+<section id="v-fazl" class="view hide">
+  <div class="bar"><button class="back" id="fzBack" aria-label="Бозгашт"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><h1>Фазилати зикр ва дуо</h1></div>
+  <div class="wrap"><div class="fzhead" id="fzTabs"></div><div id="fzBody"><p class="mute">Бор шуда истодааст…</p></div></div>
+</section>
+
 <!-- ===== TASBIH ===== -->
 <style>
 .tb{display:grid;place-items:center;margin:16px auto;width:min(76vw,300px);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 28%,#1c8b79,#0a3d36 72%);color:#fff;box-shadow:0 18px 44px rgba(10,61,54,.35),inset 0 0 0 10px rgba(201,154,69,.5);-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -224,6 +251,7 @@ h2.sec{font-size:17px;font-weight:800;margin:22px 0 4px}
     <h2 class="sec">Дӯстдоштаҳо</h2><div class="rows" id="favRows"></div>
     <h2 class="sec">Маълумот</h2>
     <div class="rows">
+      <button class="rowi" id="fzMe"><span class="num" style="color:var(--gold)">✧</span><span class="tx"><b>Фазилати зикр ва дуо</b><span>Оятҳо ва ҳадисҳои саҳеҳ</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
       <button class="rowi" data-info="adab"><span class="num">1</span><span class="tx"><b>Одоби дуо</b><span>Чӣ гуна дуо кунем</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
       <button class="rowi" data-info="times"><span class="num">2</span><span class="tx"><b>Вақтҳои иҷобати дуо</b><span>Кай дуо зудтар қабул мешавад</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
       <button class="rowi" data-info="warn"><span class="num">3</span><span class="tx"><b>Огоҳӣ</b><span>Дуоҳои беасос ва бидъат</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
@@ -459,6 +487,19 @@ function renderTb(){$('#tbSeg').innerHTML=TB.map((t,i)=>`<button class="${i===TB
   $('#tbAr').textContent=TB[TBs.i][0];$('#tbTr').textContent=TB[TBs.i][1];$('#tbN').textContent=TBs.n;$('#tbOf').textContent=TBs.goal?'аз '+TBs.goal:'';$('#tbGoal').value=String(TBs.goal);$('#tbTotal').textContent='Ҳамагӣ имрӯз: '+TBs.total}
 $('#tbBtn').onclick=()=>{TBs.n++;TBs.total++;if(TBs.goal&&TBs.n>=TBs.goal){try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}toast('✓ '+TBs.goal+' бор');TBs.n=0}else{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}store('dq_tb',TBs);renderTb()};
 $('#tbGoal').onchange=e=>{TBs.goal=+e.target.value;TBs.n=0;store('dq_tb',TBs);renderTb()};$('#tbReset').onclick=()=>{TBs.n=0;store('dq_tb',TBs);renderTb()};
+
+/* ---------- fazl ---------- */
+let FZ=null,fzCur=0,fzFrom='home';
+function openFazl(from){fzFrom=from||'home';show('fazl');if(FZ)return drawFazl();
+  fetch('fazl.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{FZ=d;drawFazl()}).catch(()=>{$('#fzBody').innerHTML='<p class="mute">Бор нашуд. Интернетро санҷед.</p>'})}
+function drawFazl(){const S=FZ.secs;
+  $('#fzTabs').innerHTML=S.map((x,i)=>`<button data-i="${i}" class="${i===fzCur?'on':''}">${esc(x.title)}</button>`).join('');
+  $$('#fzTabs button').forEach(b=>b.onclick=()=>{fzCur=+b.dataset.i;drawFazl();scrollTo(0,0)});
+  const c=S[fzCur];
+  $('#fzBody').innerHTML=`<div class="fzsec"><span class="fzi">${esc(c.icon||'✧')}</span><div><b>${esc(c.title)}</b><span>${esc(c.sub||'')}</span></div></div><div class="fzlist">`+c.items.map(x=>`<div class="page fzit"><h3>${esc(x.t)}</h3><div class="ar">${nl(x.ar)}</div><div class="tgt">${nl(x.tg)}</div>${x.k?`<div class="fadl"><b>Нукта:</b> ${esc(x.k)}</div>`:''}<div class="src"><b>Манбаъ:</b> ${esc(x.src)}</div></div>`).join('')+`</div>`+(fzCur<S.length-1?`<div class="pn"><span></span><button class="btn gold sm" id="fzNext">${esc(S[fzCur+1].title)} →</button></div>`:'');
+  const n=$('#fzNext');if(n)n.onclick=()=>{fzCur++;drawFazl();scrollTo(0,0)}}
+$('#fzHome').onclick=()=>openFazl('home');$('#fzMe').onclick=()=>openFazl('me');
+$('#fzBack').onclick=()=>go(fzFrom);
 
 /* ---------- me ---------- */
 const INFO={adab:['Одоби дуо',`• Дуоро бо ситоиши Аллоҳ ва дуруд бар Паёмбар ﷺ оғоз кунед.
