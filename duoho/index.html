@@ -253,8 +253,9 @@ h2.sec{font-size:17px;font-weight:800;margin:22px 0 4px}
 .lsn .fnc{color:#c2412f;font-size:11px}
 .lsn .fns{margin-top:18px;border-top:1px solid var(--line);padding-top:10px;font-size:13.5px;color:var(--mute)}.lsn .fnh{font-weight:800;color:var(--gold);margin-bottom:6px}
 .ar{color:var(--arc)}:root{--arc:light-dark(#9a6a12,#ecc66a)}
-.lsn .ar,.lsn .ia,.fzit .ar,.page .ar{color:var(--arc)!important}
-.lsn .matn .ar{color:var(--arc)!important}
+.page .ar{color:var(--arc)}
+.lsn .ar,.lsn .ia,.fzit .ar{color:var(--pri)!important}
+.dz{color:var(--arc)!important;font-weight:700}
 </style>
 <section id="v-dars" class="view hide">
   <div class="bar"><button class="back" id="dsBack" aria-label="Бозгашт"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><h1>Дарсҳо</h1></div>
@@ -544,20 +545,45 @@ function drawFazl(){const S=FZ.secs;
   $$('#fzTabs button').forEach(b=>b.onclick=()=>{fzCur=+b.dataset.i;drawFazl();scrollTo(0,0)});
   const c=S[fzCur];
   $('#fzBody').innerHTML=`<div class="fzsec"><span class="fzi">${esc(c.icon||'✧')}</span><div><b>${esc(c.title)}</b><span>${esc(c.sub||'')}</span></div></div><div class="fzlist">`+c.items.map(x=>`<div class="page fzit"><h3>${esc(x.t)}</h3>${x.ar?`<div class="ar">${nl(x.ar)}</div>`:''}<div class="tgt">${nl(x.tg)}</div><div class="src"><b>Манбаъ:</b> ${esc(x.src)}</div>${x.sh?`<div class="fzsh"><div class="fzshh">Шарҳ</div>${nl(x.sh)}</div>`:''}</div>`).join('')+`</div>`+(fzCur<S.length-1?`<div class="pn"><span></span><button class="btn gold sm" id="fzNext">${esc(S[fzCur+1].title)} →</button></div>`:'');
-  const n=$('#fzNext');if(n)n.onclick=()=>{fzCur++;drawFazl();scrollTo(0,0)}}
+  const n=$('#fzNext');if(n)n.onclick=()=>{fzCur++;drawFazl();scrollTo(0,0)};dzMark($('#fzBody'))}
 $('#fzHome').onclick=()=>openFazl('home');$('#fzMe').onclick=()=>openFazl('me');
 $('#fzBack').onclick=()=>go(fzFrom);
+
+/* ---------- dhikr highlight ---------- */
+let DZ=[];const DZR=/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/;
+function dzSk(t){let o='',m=[],sp=true;for(let i=0;i<t.length;i++){let c=t[i];if(DZR.test(c))continue;if(/[أإآٱ]/.test(c))c='ا';else if(c==='ى')c='ي';
+  if(/[\u0621-\u064A]/.test(c)){o+=c;m.push(i);sp=false}else if(!sp){o+=' ';m.push(i);sp=true}}return[o,m]}
+function dzPats(){const P=new Set(DZ);try{items().forEach(x=>{if(x.cat==='quran')return;(x.ar||'').split('\n').forEach(l=>{const s=dzSk(l)[0].trim();if(s.split(' ').length>=2&&!/[﴿﴾]/.test(l))P.add(s)})})}catch(e){}return[...P].sort((a,b)=>b.length-a.length)}
+function dzMark(root){if(!root)return;if(!DZ.length){DZP.then(()=>{if(DZ.length)dzMark(root)});return}const P=dzPats();
+  root.querySelectorAll('.ar,.ia').forEach(el=>{if(el.closest('.ia')&&el.closest('.ia')!==el)return;
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];let n;while(n=w.nextNode())nodes.push(n);
+    let inQ=false;
+    nodes.forEach(nd=>{const t=nd.nodeValue;if(nd.parentElement.closest('.hon'))return;
+      const q=[];for(let i=0;i<t.length;i++){if(t[i]==='﴿')inQ=true;q.push(inQ);if(t[i]==='﴾')inQ=false}
+      const[sk,map]=dzSk(t);const used=new Array(sk.length).fill(false),R=[];
+      for(const p of P){let from=0,k;while((k=sk.indexOf(p,from))>=0){from=k+1;const e=k+p.length;
+        let st=k;if(st>0&&sk[st-1]==='و'&&(st===1||sk[st-2]===' '))st--;
+        else if(st>0&&sk[st-1]!==' ')continue;
+        if(e<sk.length&&sk[e]!==' ')continue;
+        let bad=false;for(let j=st;j<e;j++)if(used[j]){bad=true;break}if(bad)continue;
+        const a=map[st];let b=map[e-1]+1;while(b<t.length&&DZR.test(t[b]))b++;
+        if(q.slice(a,b).some(Boolean))continue;
+        for(let j=st;j<e;j++)used[j]=true;R.push([a,b])}}
+      if(!R.length)return;R.sort((x,y)=>x[0]-y[0]);const f=document.createDocumentFragment();let pos=0;
+      R.forEach(([a,b])=>{if(a>pos)f.appendChild(document.createTextNode(t.slice(pos,a)));const sp=document.createElement('span');sp.className='dz';sp.textContent=t.slice(a,b);f.appendChild(sp);pos=b});
+      if(pos<t.length)f.appendChild(document.createTextNode(t.slice(pos)));nd.parentNode.replaceChild(f,nd)})})}
+const DZP=fetch('dz.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{DZ=d}).catch(()=>{});
 
 /* ---------- dars ---------- */
 let DS=null,dsFrom='home',dsCur=0;const DSC={};
 function loadDS(){return DS?Promise.resolve(DS):fetch('dars/index.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>DS=d)}
 function openDars(from){if(from)dsFrom=from;show('dars');loadDS().then(drawDars).catch(()=>{$('#dsList').innerHTML='<p class="mute">Бор нашуд. Интернетро санҷед.</p>'})}
 function drawDars(){const L=DS.lessons;
-  $('#dsList').innerHTML=`<div class="dshero"><div class="b">${esc(DS.book)}</div><div class="s">${esc(DS.sheikh)}</div><div class="t">Тарҷумон: ${esc(DS.tr)} 🌴</div></div><div class="rows">`+L.map((x,i)=>`<button class="rowi" data-ds="${i}"><span class="num">${i?i:'М'}</span><span class="tx"><b>${esc(x.n)}</b><span>${esc(x.title)}</span></span>${CHEV}</button>`).join('')+'</div>';
+  $('#dsList').innerHTML=`<div class="dshero"><div class="b">${esc(DS.book)}</div><div class="s">${esc(DS.sheikh)}</div></div><div class="rows">`+L.map((x,i)=>`<button class="rowi" data-ds="${i}"><span class="num">${i?i:'М'}</span><span class="tx"><b>${esc(x.n)}</b><span>${esc(x.title)}</span></span>${CHEV}</button>`).join('')+'</div>';
   $$('[data-ds]').forEach(b=>b.onclick=()=>openLesson(+b.dataset.ds))}
 function openLesson(i){dsCur=i;const x=DS.lessons[i];$('#ds1T').textContent=x.n;show('dars1');
-  const put=h=>{$('#ds1Body').innerHTML=`<article class="lsn"><div class="lhead"><div class="n">${esc(x.n)}${i?': '+esc(x.title):''}</div><div class="a">${esc(x.ar)}</div><div class="c">${esc(DS.sheikh)} · Тарҷумон: ${esc(DS.tr)} 🌴</div></div>${h}</article><div class="pn">${i>0?`<button class="btn ghost sm" id="dsPrev">← ${esc(DS.lessons[i-1].n)}</button>`:'<span></span>'}${i<DS.lessons.length-1?`<button class="btn gold sm" id="dsNext">${esc(DS.lessons[i+1].n)} →</button>`:''}</div>`;
-    const p=$('#dsPrev'),n=$('#dsNext');if(p)p.onclick=()=>openLesson(i-1);if(n)n.onclick=()=>openLesson(i+1);scrollTo(0,0)};
+  const put=h=>{$('#ds1Body').innerHTML=`<article class="lsn"><div class="lhead"><div class="n">${esc(x.n)}${i?': '+esc(x.title):''}</div><div class="a">${esc(x.ar)}</div><div class="c">${esc(DS.sheikh)}</div></div>${h}</article><div class="pn">${i>0?`<button class="btn ghost sm" id="dsPrev">← ${esc(DS.lessons[i-1].n)}</button>`:'<span></span>'}${i<DS.lessons.length-1?`<button class="btn gold sm" id="dsNext">${esc(DS.lessons[i+1].n)} →</button>`:''}</div>`;
+    dzMark($('#ds1Body'));const p=$('#dsPrev'),n=$('#dsNext');if(p)p.onclick=()=>openLesson(i-1);if(n)n.onclick=()=>openLesson(i+1);scrollTo(0,0)};
   if(DSC[x.id])return put(DSC[x.id]);$('#ds1Body').innerHTML='<p class="mute">Бор шуда истодааст…</p>';
   fetch('dars/'+x.id+'.html',{cache:'no-cache'}).then(r=>r.text()).then(h=>{DSC[x.id]=h;put(h)}).catch(()=>{$('#ds1Body').innerHTML='<p class="mute">Бор нашуд.</p>'})}
 $('#dsHome').onclick=()=>openDars('home');$('#dsMe').onclick=()=>openDars('me');
