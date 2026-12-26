@@ -403,7 +403,7 @@ const toast=t=>{const d=document.createElement('div');d.className='toast';d.text
 const nl=s=>esc(s).replace(/\n/g,'<br>');
 const CHEV='<span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>';
 const CAT_COL=['#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e'];
-const DEFAULT_CATS=[{id:'azkor',name:'Азкори субҳ ва шом',icon:'☀'},{id:'salah',name:'Пас аз намоз ва азон',icon:'🕌'},{id:'sleep',name:'Хоб ва бедоршавӣ',icon:'☾'},{id:'home',name:'Хона, масҷид ва таҳорат',icon:'⌂'},{id:'food',name:'Хӯрок, либос ва одоб',icon:'◍'},{id:'travel',name:'Сафар ва табиат',icon:'✈'},{id:'hard',name:'Ғам, беморӣ ва истихора',icon:'♡'},{id:'quran',name:'Дуоҳо аз Қуръон',icon:'۞'},{id:'nabawi',name:'Дуоҳои ҷомеи Паёмбар ﷺ',icon:'✦'},{id:'dhikr',name:'Зикрҳо ва фазилати онҳо',icon:'✧'}];
+const DEFAULT_CATS=[{id:'azkor',name:'Азкори субҳ ва шом',icon:'☀'},{id:'salah',name:'Пас аз намоз ва азон',icon:'🕌'},{id:'namaz',name:'Азкори дохили намоз',icon:'۩'},{id:'sleep',name:'Хоб ва бедоршавӣ',icon:'☾'},{id:'home',name:'Хона, масҷид ва таҳорат',icon:'⌂'},{id:'food',name:'Хӯрок, либос ва одоб',icon:'◍'},{id:'travel',name:'Сафар ва табиат',icon:'✈'},{id:'hard',name:'Ғам, беморӣ ва истихора',icon:'♡'},{id:'quran',name:'Дуоҳо аз Қуръон',icon:'۞'},{id:'nabawi',name:'Дуоҳои ҷомеи Паёмбар ﷺ',icon:'✦'},{id:'dhikr',name:'Зикрҳо ва фазилати онҳо',icon:'✧'}];
 let DB=load('dq_db',{cats:DEFAULT_CATS,items:[]});
 let fav=new Set(load('dq_fav',[])),learned=new Set(load('dq_learn',[]));
 let S=Object.assign({fs:28,tr:true,tg:true,theme:''},load('dq_set',{}));
