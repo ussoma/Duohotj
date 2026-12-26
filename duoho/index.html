@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fira+Sans:wght@400;500;600;700;800&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fira+Sans:wght@400;500;600;700;800&family=Reem+Kufi:wght@500;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE  calm, devotional; sister of the «Арабия» app ("Registon" style)
    IDEA   Registan tilework: lapis panels, gold borders, girih star lattice
@@ -140,6 +140,7 @@ h2.sec{font-size:17px;font-weight:800;margin:22px 0 4px}
     <button class="tile e" data-adk="m"><svg class="girih" aria-hidden="true"><defs><pattern id="gr3" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M32 6l7 12 13-2-2 13 12 7-12 7 2 13-13-2-7 12-7-12-13 2 2-13-12-7 12-7-2-13 13 2z M32 22l4 6 7-1-1 7 6 4-6 4 1 7-7-1-4 6-4-6-7 1 1-7-6-4 6-4-1-7 7 1z" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#gr3)"/></svg><span class="em">☾</span><b>Азкори шом</b><span id="cntM"></span></button>
   </div>
   <button class="fzcard" id="fzHome"><span class="fzi">✧</span><span class="tx"><b>Фазилати зикр ва дуо</b><span>Оятҳо, ҳадисҳо ва шарҳи онҳо</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
+  <button class="fzcard ds" id="dsHome"><span class="fzi">۞</span><span class="tx"><b>Дарсҳои «Зикр ва дуо»</b><span>Шайх Абдурраззоқ ал-Бадр · Муқаддима ва 16 дарс</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
   <h2 class="sec">Бахшҳо</h2>
   <div class="grid" id="homeCats"></div>
   </div>
@@ -220,6 +221,47 @@ h2.sec{font-size:17px;font-weight:800;margin:22px 0 4px}
   <div class="wrap"><div class="fzhead" id="fzTabs"></div><div id="fzBody"><p class="mute">Бор шуда истодааст…</p></div></div>
 </section>
 
+<!-- ===== DARS ===== -->
+<style>
+.fzcard.ds{background:radial-gradient(120% 120% at 100% 0,#2a6f5e 0,#1b4a44 55%,#0e2a2a 100%);margin-top:10px}
+.dshero{text-align:center;padding:18px 14px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);margin:6px 0 14px}
+.dshero .b{font-family:"Noto Naskh Arabic",serif;direction:rtl;font-size:22px;color:var(--pri);font-weight:700}
+.dshero .s{margin-top:6px;font-weight:700}.dshero .t{color:var(--gold);font-weight:700;margin-top:6px}
+.lsn{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:18px 16px;line-height:1.7;font-size:16px}
+.lsn .lhead{text-align:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+.lsn .lhead .n{display:inline-block;border:1px solid #b3261e;color:#c2412f;border-radius:10px;padding:3px 12px;font-weight:800;font-size:14px}
+.lsn .lhead .a{font-family:"Noto Naskh Arabic",serif;direction:rtl;font-size:20px;color:var(--pri);margin-top:8px}
+.lsn .lhead .c{font-size:13px;color:var(--mute);margin-top:6px}
+.lsn h1{font-size:20px;color:var(--ok);text-align:center;margin:6px 0 12px}
+.lsn h2{font-size:18px;color:var(--ok);margin:22px 0 8px;padding-bottom:4px;border-bottom:1px solid color-mix(in srgb,var(--ok) 45%,transparent)}
+.lsn h3{font-size:16.5px;color:var(--pri);margin:16px 0 6px}
+.lsn p{margin:0 0 10px}
+.lsn ul,.lsn ol{margin:0 0 10px;padding-left:22px}.lsn li{margin:0 0 5px}
+.lsn .ar{font-family:"Noto Naskh Arabic",serif!important;direction:rtl;text-align:right;font-size:calc(var(--arfs,28px) * .8)!important;line-height:1.95;color:var(--pri);margin:6px 0 4px}
+.lsn .ia{font-family:"Noto Naskh Arabic",serif;direction:rtl;unicode-bidi:isolate;color:var(--pri);font-size:1.12em}
+.lsn .hon{font-family:"Noto Naskh Arabic",serif;color:var(--ok);font-size:.95em}
+.lsn .qb{font-family:Amiri,serif}
+.lsn .tr{font-style:italic;margin:0 0 10px}
+.lsn .ref{font-style:normal;font-size:13px;color:var(--mute)}
+.lsn .matn{background:color-mix(in srgb,var(--ok) 9%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);border-radius:14px;padding:10px 12px 4px;margin:12px 0}
+.lsn .matn .mt{font-size:12px;color:var(--ok);font-weight:800;letter-spacing:.06em;margin-bottom:4px}
+.lsn .box{border:1px solid #c2412f;border-radius:14px;padding:10px 12px;margin:12px 0}
+.lsn .box .bt{color:#c2412f;font-weight:800;margin-bottom:4px}
+.lsn .k{color:#c2412f;font-weight:700}.lsn .g{color:var(--ok);font-weight:700}
+.lsn .quote{margin:8px 0 12px;padding:2px 0 2px 12px;border-left:3px solid var(--pri)}
+.lsn .end{text-align:center;color:var(--ok);margin-top:16px}
+.lsn .fnc{color:#c2412f;font-size:11px}
+.lsn .fns{margin-top:18px;border-top:1px solid var(--line);padding-top:10px;font-size:13.5px;color:var(--mute)}.lsn .fnh{font-weight:800;color:var(--gold);margin-bottom:6px}
+</style>
+<section id="v-dars" class="view hide">
+  <div class="bar"><button class="back" id="dsBack" aria-label="Бозгашт"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><h1>Дарсҳо</h1></div>
+  <div class="wrap"><div id="dsList"><p class="mute">Бор шуда истодааст…</p></div></div>
+</section>
+<section id="v-dars1" class="view hide">
+  <div class="bar"><button class="back" id="ds1Back" aria-label="Бозгашт"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><h1 id="ds1T"></h1></div>
+  <div class="wrap"><div id="ds1Body"></div></div>
+</section>
+
 <!-- ===== TASBIH ===== -->
 <style>
 .tb{display:grid;place-items:center;margin:16px auto;width:min(76vw,300px);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 28%,#1c8b79,#0a3d36 72%);color:#fff;box-shadow:0 18px 44px rgba(10,61,54,.35),inset 0 0 0 10px rgba(201,154,69,.5);-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -252,6 +294,7 @@ h2.sec{font-size:17px;font-weight:800;margin:22px 0 4px}
     <h2 class="sec">Маълумот</h2>
     <div class="rows">
       <button class="rowi" id="fzMe"><span class="num" style="color:var(--gold)">✧</span><span class="tx"><b>Фазилати зикр ва дуо</b><span>Оятҳо, ҳадисҳо ва шарҳи онҳо</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
+      <button class="rowi" id="dsMe"><span class="num" style="color:var(--gold)">۞</span><span class="tx"><b>Дарсҳои «Зикр ва дуо»</b><span>Шайх Абдурраззоқ ал-Бадр</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
       <button class="rowi" data-info="adab"><span class="num">1</span><span class="tx"><b>Одоби дуо</b><span>Чӣ гуна дуо кунем</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
       <button class="rowi" data-info="times"><span class="num">2</span><span class="tx"><b>Вақтҳои иҷобати дуо</b><span>Кай дуо зудтар қабул мешавад</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
       <button class="rowi" data-info="warn"><span class="num">3</span><span class="tx"><b>Огоҳӣ</b><span>Дуоҳои беасос ва бидъат</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
@@ -501,6 +544,21 @@ function drawFazl(){const S=FZ.secs;
   const n=$('#fzNext');if(n)n.onclick=()=>{fzCur++;drawFazl();scrollTo(0,0)}}
 $('#fzHome').onclick=()=>openFazl('home');$('#fzMe').onclick=()=>openFazl('me');
 $('#fzBack').onclick=()=>go(fzFrom);
+
+/* ---------- dars ---------- */
+let DS=null,dsFrom='home',dsCur=0;const DSC={};
+function loadDS(){return DS?Promise.resolve(DS):fetch('dars/index.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>DS=d)}
+function openDars(from){if(from)dsFrom=from;show('dars');loadDS().then(drawDars).catch(()=>{$('#dsList').innerHTML='<p class="mute">Бор нашуд. Интернетро санҷед.</p>'})}
+function drawDars(){const L=DS.lessons;
+  $('#dsList').innerHTML=`<div class="dshero"><div class="b">${esc(DS.book)}</div><div class="s">${esc(DS.sheikh)}</div><div class="t">Тарҷумон: ${esc(DS.tr)} 🌴</div></div><div class="rows">`+L.map((x,i)=>`<button class="rowi" data-ds="${i}"><span class="num">${i?i:'М'}</span><span class="tx"><b>${esc(x.n)}</b><span>${esc(x.title)}</span></span>${CHEV}</button>`).join('')+'</div>';
+  $$('[data-ds]').forEach(b=>b.onclick=()=>openLesson(+b.dataset.ds))}
+function openLesson(i){dsCur=i;const x=DS.lessons[i];$('#ds1T').textContent=x.n;show('dars1');
+  const put=h=>{$('#ds1Body').innerHTML=`<article class="lsn"><div class="lhead"><div class="n">${esc(x.n)}${i?': '+esc(x.title):''}</div><div class="a">${esc(x.ar)}</div><div class="c">${esc(DS.sheikh)} · Тарҷумон: ${esc(DS.tr)} 🌴</div></div>${h}</article><div class="pn">${i>0?`<button class="btn ghost sm" id="dsPrev">← ${esc(DS.lessons[i-1].n)}</button>`:'<span></span>'}${i<DS.lessons.length-1?`<button class="btn gold sm" id="dsNext">${esc(DS.lessons[i+1].n)} →</button>`:''}</div>`;
+    const p=$('#dsPrev'),n=$('#dsNext');if(p)p.onclick=()=>openLesson(i-1);if(n)n.onclick=()=>openLesson(i+1);scrollTo(0,0)};
+  if(DSC[x.id])return put(DSC[x.id]);$('#ds1Body').innerHTML='<p class="mute">Бор шуда истодааст…</p>';
+  fetch('dars/'+x.id+'.html',{cache:'no-cache'}).then(r=>r.text()).then(h=>{DSC[x.id]=h;put(h)}).catch(()=>{$('#ds1Body').innerHTML='<p class="mute">Бор нашуд.</p>'})}
+$('#dsHome').onclick=()=>openDars('home');$('#dsMe').onclick=()=>openDars('me');
+$('#dsBack').onclick=()=>go(dsFrom);$('#ds1Back').onclick=()=>openDars();
 
 /* ---------- me ---------- */
 const INFO={adab:['Одоби дуо',`• Дуоро бо ситоиши Аллоҳ ва дуруд бар Паёмбар ﷺ оғоз кунед.
