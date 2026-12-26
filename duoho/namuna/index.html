@@ -598,7 +598,7 @@ function openEditor(d,isNew){edNew=!!isNew||!d;ED=d?JSON.parse(JSON.stringify(d)
     ${f('ar','Матни арабӣ (бо ҳаракот)','…اللَّهُمَّ',1,'ar')}
     <button type="button" class="btn ghost sm" id="autoTr">✦ Талаффузи худкор аз матни арабӣ</button>
     ${f('tr','Талаффуз (кириллӣ)','Аллоҳумма…',1)}
-    ${f('tg','Тарҷумаи тоҷикӣ','Бор Худоё…',1)}</div>
+    ${f('tg','Тарҷумаи тоҷикӣ','Бор Илоҳо…',1)}</div>
   <div class="card2"><h3>Аудио</h3>
     <div id="audNow">${ED.audio?`<audio class="player" controls preload="none" src="${esc(ED.audio)}"></audio><label class="switch" style="margin-top:6px">Аудиоро нест кардан <input type="checkbox" id="f_noaud"></label>`:'<p class="mute" style="margin:0">Ҳоло аудио нест.</p>'}</div>
     <div class="rec"><label class="btn ghost sm" style="cursor:pointer">📁 Интихоби файл<input type="file" id="f_audio" accept="audio/*,.mp3,.m4a,.aac,.ogg,.opus,.wav" hidden></label><button type="button" class="btn ghost sm" id="recBtn">🎙 Сабти овоз</button><span class="mute" id="recInfo"></span></div>
