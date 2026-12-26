@@ -254,6 +254,7 @@ h2.sec{font-size:17px;font-weight:800;margin:22px 0 4px}
 .lsn .fns{margin-top:18px;border-top:1px solid var(--line);padding-top:10px;font-size:13.5px;color:var(--mute)}.lsn .fnh{font-weight:800;color:var(--gold);margin-bottom:6px}
 .ar{color:var(--arc)}:root{--arc:light-dark(#9a6a12,#ecc66a)}
 .page .ar{color:var(--arc)}
+.bsm{display:block;text-align:center;margin-bottom:6px}
 :root{--arb:light-dark(#1a1f33,#f7f3ea)}
 .lsn .ar,.lsn .ia,.fzit .ar,.lsn .lhead .a,.dshero .b{color:var(--arb)!important}
 .dz{color:var(--arc)!important;font-weight:700}
@@ -400,7 +401,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)};
-const nl=s=>esc(s).replace(/\n/g,'<br>');
+const BSM='بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';const nl=s=>{s=String(s||'');if(s.startsWith(BSM+'\n'))return`<span class="bsm">${esc(BSM)}</span>`+esc(s.slice(BSM.length+1)).replace(/\n/g,'<br>');return esc(s).replace(/\n/g,'<br>')};
 const CHEV='<span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>';
 const CAT_COL=['#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e'];
 const DEFAULT_CATS=[{id:'azkor',name:'Азкори субҳ ва шом',icon:'☀'},{id:'salah',name:'Пас аз намоз ва азон',icon:'🕌'},{id:'namaz',name:'Азкори дохили намоз',icon:'۩'},{id:'sleep',name:'Хоб ва бедоршавӣ',icon:'☾'},{id:'home',name:'Хона, масҷид ва таҳорат',icon:'⌂'},{id:'food',name:'Хӯрок, либос ва одоб',icon:'◍'},{id:'travel',name:'Сафар ва табиат',icon:'✈'},{id:'hard',name:'Ғам, беморӣ ва истихора',icon:'♡'},{id:'quran',name:'Дуоҳо аз Қуръон',icon:'۞'},{id:'nabawi',name:'Дуоҳои ҷомеи Паёмбар ﷺ',icon:'✦'},{id:'dhikr',name:'Зикрҳо ва фазилати онҳо',icon:'✧'}];
