@@ -146,7 +146,7 @@ h2.sec{font-size:17px;font-weight:800;margin:22px 0 4px}
   </div>
   <button class="fzcard" id="fzHome"><span class="fzi">✧</span><span class="tx"><b>Фазилати зикр ва дуо</b><span>Оятҳо, ҳадисҳо ва шарҳи онҳо</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
   <button class="fzcard ds" id="dsHome"><span class="fzi">۞</span><span class="tx"><b>Дарсҳои «Зикр ва дуо»</b><span>Шайх Абдурраззоқ ал-Бадр · шарҳи китоб, дарс ба дарс</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
-  <button class="fzcard ds" id="dwHome"><span class="fzi">✚</span><span class="tx"><b>«Дард ва даво»-и Ибнулқаййим</b><span>Матни китоб, тарҷума, садо ва шарҳи устод</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
+  <button class="fzcard ds" id="dwHome"><span class="fzi">✚</span><span class="tx"><b>«Дард ва даво»-и Ибнул-Қаййим</b><span>Матни китоб, тарҷума, садо ва шарҳи устод</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
   <h2 class="sec">Бахшҳо</h2>
   <div class="grid" id="homeCats"></div>
   </div>
@@ -279,6 +279,7 @@ mark{background:#ffd84d;color:#1a1300;border-radius:4px;padding:0 2px}.snp{displ
 .dz{color:var(--arc)!important;font-weight:700}
 .lsn .aud{margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--gold) 8%,var(--card))}.lsn .aud .audt{font-weight:800;color:var(--gold);margin-bottom:6px;font-size:14px}.lsn audio{width:100%}
 .lsn .matn h3{margin-top:14px}
+.dshero .s{font-size:19px;letter-spacing:.01em}.dshero .hn,.lsn .lhead .hn{font-family:"Noto Naskh Arabic",serif;direction:rtl;color:var(--ok);font-size:15px;margin-top:2px}.lsn .lhead .hn{font-size:13.5px}
 .lsn .hd .hdt{font-style:normal!important;font-family:"Noto Naskh Arabic",serif!important;direction:rtl;text-align:right;font-size:1.2em;line-height:1.9;color:var(--arb)}.lsn .hd .hdr{margin-top:6px;font-style:italic}
 .lsn .qv .qvt{margin-top:6px;font-style:italic}
 </style>
@@ -324,7 +325,7 @@ mark{background:#ffd84d;color:#1a1300;border-radius:4px;padding:0 2px}.snp{displ
     <div class="rows">
       <button class="rowi" id="fzMe"><span class="num" style="color:var(--gold)">✧</span><span class="tx"><b>Фазилати зикр ва дуо</b><span>Оятҳо, ҳадисҳо ва шарҳи онҳо</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
       <button class="rowi" id="dsMe"><span class="num" style="color:var(--gold)">۞</span><span class="tx"><b>Дарсҳои «Зикр ва дуо»</b><span>Шайх Абдурраззоқ ал-Бадр</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
-      <button class="rowi" id="dwMe"><span class="num" style="color:var(--gold)">✚</span><span class="tx"><b>«Дард ва даво»</b><span>Имом Ибнулқаййим</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
+      <button class="rowi" id="dwMe"><span class="num" style="color:var(--gold)">✚</span><span class="tx"><b>«Дард ва даво»</b><span>Имом Ибнул-Қаййим</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
       <button class="rowi" data-info="adab"><span class="num">1</span><span class="tx"><b>Одоби дуо</b><span>Чӣ гуна дуо кунем</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
       <button class="rowi" data-info="times"><span class="num">2</span><span class="tx"><b>Вақтҳои иҷобати дуо</b><span>Кай дуо зудтар қабул мешавад</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
       <button class="rowi" data-info="warn"><span class="num">3</span><span class="tx"><b>Огоҳӣ</b><span>Дуоҳои беасос ва бидъат</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
@@ -628,10 +629,10 @@ const DSB={zd:'dars',dw:'dawa'};let DSK='zd',DS=null,dsFrom='home',dsCur=0;const
 function loadDS(){return DSD[DSK]?Promise.resolve(DS=DSD[DSK]):fetch(DSB[DSK]+'/index.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>DS=DSD[DSK]=d)}
 function openDars(from,k){if(from)dsFrom=from;if(k)DSK=k;$('#dsH').textContent=DSK==='dw'?'Дард ва даво':'Дарсҳо';show('dars');loadDS().then(drawDars).catch(()=>{$('#dsList').innerHTML='<p class="mute">Бор нашуд. Интернетро санҷед.</p>'})}
 function drawDars(){const L=DS.lessons;
-  $('#dsList').innerHTML=`<div class="dshero"><div class="b">${esc(DS.book)}</div>${DS.sub?`<div class="t">${esc(DS.sub)}</div>`:''}<div class="s">${esc(DS.sheikh)}</div>${DS.note?`<div class="c" style="margin-top:6px;color:var(--mute);font-size:13px">${esc(DS.note)}</div>`:''}</div><div class="rows">`+L.map((x,i)=>`<button class="rowi" data-ds="${i}"><span class="num">${x.num||(i?i:'М')}</span><span class="tx"><b>${esc(x.n)}</b><span>${esc(x.title)}</span></span>${CHEV}</button>`).join('')+'</div>';
+  $('#dsList').innerHTML=`<div class="dshero"><div class="b">${esc(DS.book)}</div>${DS.sub?`<div class="t">${esc(DS.sub)}</div>`:''}<div class="s">${esc(DS.sheikh)}</div>${DS.hon?`<div class="hn">${esc(DS.hon)}</div>`:''}${DS.note?`<div class="c" style="margin-top:6px;color:var(--mute);font-size:13px">${esc(DS.note)}</div>`:''}</div><div class="rows">`+L.map((x,i)=>`<button class="rowi" data-ds="${i}"><span class="num">${x.num||(i?i:'М')}</span><span class="tx"><b>${esc(x.n)}</b><span>${esc(x.title)}</span></span>${CHEV}</button>`).join('')+'</div>';
   $$('[data-ds]').forEach(b=>b.onclick=()=>openLesson(+b.dataset.ds))}
 function openLesson(i){dsCur=i;const x=DS.lessons[i];$('#ds1T').textContent=x.n;show('dars1');const key=DSK+':'+x.id,hasT=i||DS.lessons[0].num;
-  const put=h=>{$('#ds1Body').innerHTML=`<article class="lsn"><div class="lhead"><div class="n">${esc(x.n)}${hasT?': '+esc(x.title):''}</div><div class="a">${esc(x.ar)}</div><div class="c">${esc(DS.sheikh)}</div></div>${h}</article><div class="pn">${i>0?`<button class="btn ghost sm" id="dsPrev">← ${esc(DS.lessons[i-1].n)}</button>`:'<span></span>'}${i<DS.lessons.length-1?`<button class="btn gold sm" id="dsNext">${esc(DS.lessons[i+1].n)} →</button>`:''}</div>`;
+  const put=h=>{$('#ds1Body').innerHTML=`<article class="lsn"><div class="lhead"><div class="n">${esc(x.n)}${hasT?': '+esc(x.title):''}</div><div class="a">${esc(x.ar)}</div><div class="c">${esc(DS.sheikh)}${DS.hon?`<div class="hn">${esc(DS.hon)}</div>`:''}</div></div>${h}</article><div class="pn">${i>0?`<button class="btn ghost sm" id="dsPrev">← ${esc(DS.lessons[i-1].n)}</button>`:'<span></span>'}${i<DS.lessons.length-1?`<button class="btn gold sm" id="dsNext">${esc(DS.lessons[i+1].n)} →</button>`:''}</div>`;
     dzMark($('#ds1Body'));const p=$('#dsPrev'),n=$('#dsNext');if(p)p.onclick=()=>openLesson(i-1);if(n)n.onclick=()=>openLesson(i+1);scrollTo(0,0)};
   if(DSC[key])return put(DSC[key]);$('#ds1Body').innerHTML='<p class="mute">Бор шуда истодааст…</p>';
   fetch(DSB[DSK]+'/'+x.id+'.html',{cache:'no-cache'}).then(r=>r.text()).then(h=>{DSC[key]=h;put(h)}).catch(()=>{$('#ds1Body').innerHTML='<p class="mute">Бор нашуд.</p>'})}
