@@ -211,6 +211,12 @@ h2.sec{font-size:17px;font-weight:800;margin:22px 0 4px}
 .fzit{margin-top:14px}
 .fzit h3{margin:4px 0 10px;font-size:16.5px;color:var(--pri);display:flex;gap:8px;align-items:baseline}
 .fzit h3::before{content:counter(fz);counter-increment:fz;flex:none;min-width:24px;height:24px;border-radius:7px;background:var(--soft);color:var(--gold);font-size:13px;display:grid;place-items:center}
+.qv{margin:14px 0;padding:12px 14px 10px;border-radius:14px;background:color-mix(in srgb,var(--arc) 8%,transparent);border-right:3px solid var(--arc);font-style:normal}
+.qva{font-family:"Noto Naskh Arabic",Amiri,serif;direction:rtl;text-align:right;font-size:calc(var(--arfs,28px) * .74);line-height:1.95;color:var(--arc)}
+.qvr{margin-top:6px;font-size:13px;font-weight:700;color:var(--arc)}
+.hd{margin:14px 0;padding:10px 14px;border-left:3px solid var(--arc);border-radius:12px;background:color-mix(in srgb,var(--arc) 5%,transparent)}
+.hdt{font-style:italic;line-height:1.7}.hdr{margin-top:6px;font-size:13px;font-weight:700;color:var(--arc)}
+.lsn .qb{display:block;margin:14px 0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--arc) 8%,transparent);border-right:3px solid var(--arc);direction:rtl;text-align:right}
 .ayb{margin-top:14px;padding:14px 14px 10px;border-radius:16px;border:1px solid color-mix(in srgb,var(--arc) 35%,transparent);background:color-mix(in srgb,var(--arc) 6%,transparent)}.ayb .ar{font-size:calc(var(--arfs,28px) * .9)}.ayref{margin-top:8px;font-weight:700;color:var(--arc);font-size:14px}
 .fzit .ar{font-size:calc(var(--arfs,28px) * .82)}
 .fzit .tgt{line-height:1.75;margin-top:10px}
@@ -402,6 +408,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)};
+const rich=s=>{let h=esc(String(s||''));
+  h=h.replace(/﴿([^﴾]+)﴾(?:[ \t]*\(([^()\n]{2,48})\))?/g,(m,a,r)=>`<div class="qv"><div class="qva">﴿${a}﴾</div>${r?`<div class="qvr">— ${r}</div>`:''}</div>`);
+  h=h.replace(/«([^«»\n]{30,})»([.,;:]?)[ \t]*\(([^()\n]*\d[^()\n]*)\)/g,(m,t,p,r)=>`<div class="hd"><div class="hdt">«${t}»</div><div class="hdr">— ${r}</div></div>`);
+  h=h.replace(/\n*(<div class="(?:qv|hd)">)/g,'$1').replace(/(<\/div><\/div>)[ \t]*[.,;:]?[ \t]*\n*/g,'$1');
+  return h.replace(/\n/g,'<br>')};
 const BSM='بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';const nl=s=>{s=String(s||'');if(s.startsWith(BSM+'\n'))return`<span class="bsm">${esc(BSM)}</span>`+esc(s.slice(BSM.length+1)).replace(/\n/g,'<br>');return esc(s).replace(/\n/g,'<br>')};
 const CHEV='<span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>';
 const CAT_COL=['#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e'];
@@ -507,11 +518,11 @@ function drawDua(){const d=curDua,ev=ctx.adk==='m'||(!ctx.adk&&d.arM&&isEvening(
     ${d.audio?`<audio class="player" controls preload="none" src="${esc(d.audio)}"></audio>`:''}
     <div class="ar${memo?' memo':''}" style="margin-top:${d.audio?10:0}px">${arH}</div>
     ${S.tr&&tr?`<div class="blk">Талаффуз</div><div class="trl">${nl(tr)}</div>`:''}
-    ${S.tg&&tg?`<div class="blk">Тарҷума</div><div class="tgt">${nl(tg)}</div>`:''}
+    ${S.tg&&tg?`<div class="blk">Тарҷума</div><div class="tgt">${rich(tg)}</div>`:''}
     ${d.ayat?`<div class="blk">${esc(d.ayatH||'Оятҳои Қуръон')}</div>`+d.ayat.map(a=>`<div class="ayb"><div class="ar">﴿${nl(a.ar)}﴾</div>${S.tr&&a.tr?`<div class="trl">${nl(a.tr)}</div>`:''}${S.tg&&a.tg?`<div class="tgt">${nl(a.tg)}</div>`:''}<div class="ayref">— ${esc(a.ref)}</div></div>`).join(''):''}
-    ${d.fadl?`<div class="fadl"><b>Фазилат:</b> ${esc(d.fadl)}</div>`:''}
+    ${d.fadl?`<div class="fadl"><b>Фазилат:</b> ${rich(d.fadl)}</div>`:''}
     <div class="src">${d.n>1?`<div><b>Шумор:</b> ${d.n} бор</div>`:''}${d.src?`<div><b>Манбаъ:</b> ${esc(d.src)}</div>`:''}${d.grade?`<div><span class="grade">${esc(d.grade)}</span></div>`:''}</div>
-    ${d.sh?`<div class="fzsh"><div class="fzshh">Шарҳ</div>${nl(d.sh)}</div>`:''}
+    ${d.sh?`<div class="fzsh"><div class="fzshh">Шарҳ</div>${rich(d.sh)}</div>`:''}
     ${d.arM&&!ctx.adk?`<details style="margin-top:14px"><summary style="cursor:pointer;color:var(--pri);font-weight:700">${ev?'Шакли субҳ':'Шакли шом'}</summary><div class="ar" style="margin-top:8px">${nl(ev?d.ar:d.arM)}</div>${S.tr?`<div class="trl">${nl((ev?d.tr:d.trM)||'')}</div>`:''}${S.tg?`<div class="tgt">${nl((ev?d.tg:d.tgM)||'')}</div>`:''}</details>`:''}
     ${counter}</div>
     <div class="acts"><button id="aLearn" class="${learned.has(d.id)?'on':''}">${learned.has(d.id)?'✓ Ёд гирифтам':'Ёд гирифтам'}</button><button id="aFav" class="${fav.has(d.id)?'on':''}" aria-label="Дӯстдошта">♥</button><button id="aMemo" class="${memo?'on':''}">Аз ёд</button><button id="aShare" aria-label="Мубодила">⤴</button></div>
@@ -548,7 +559,7 @@ function drawFazl(){const S=FZ.secs;
   $('#fzTabs').innerHTML=S.map((x,i)=>`<button data-i="${i}" class="${i===fzCur?'on':''}">${esc(x.title)}</button>`).join('');
   $$('#fzTabs button').forEach(b=>b.onclick=()=>{fzCur=+b.dataset.i;drawFazl();scrollTo(0,0)});
   const c=S[fzCur];
-  $('#fzBody').innerHTML=`<div class="fzsec"><span class="fzi">${esc(c.icon||'✧')}</span><div><b>${esc(c.title)}</b><span>${esc(c.sub||'')}</span></div></div><div class="fzlist">`+c.items.map(x=>`<div class="page fzit"><h3>${esc(x.t)}</h3>${x.ar?`<div class="ar">${nl(x.ar)}</div>`:''}<div class="tgt">${nl(x.tg)}</div><div class="src"><b>Манбаъ:</b> ${esc(x.src)}</div>${x.sh?`<div class="fzsh"><div class="fzshh">Шарҳ</div>${nl(x.sh)}</div>`:''}</div>`).join('')+`</div>`+(fzCur<S.length-1?`<div class="pn"><span></span><button class="btn gold sm" id="fzNext">${esc(S[fzCur+1].title)} →</button></div>`:'');
+  $('#fzBody').innerHTML=`<div class="fzsec"><span class="fzi">${esc(c.icon||'✧')}</span><div><b>${esc(c.title)}</b><span>${esc(c.sub||'')}</span></div></div><div class="fzlist">`+c.items.map(x=>`<div class="page fzit"><h3>${esc(x.t)}</h3>${x.ar?`<div class="ar">${nl(x.ar)}</div>`:''}<div class="tgt">${rich(x.tg)}</div><div class="src"><b>Манбаъ:</b> ${esc(x.src)}</div>${x.sh?`<div class="fzsh"><div class="fzshh">Шарҳ</div>${rich(x.sh)}</div>`:''}</div>`).join('')+`</div>`+(fzCur<S.length-1?`<div class="pn"><span></span><button class="btn gold sm" id="fzNext">${esc(S[fzCur+1].title)} →</button></div>`:'');
   const n=$('#fzNext');if(n)n.onclick=()=>{fzCur++;drawFazl();scrollTo(0,0)};dzMark($('#fzBody'))}
 $('#fzHome').onclick=()=>openFazl('home');$('#fzMe').onclick=()=>openFazl('me');
 $('#fzBack').onclick=()=>go(fzFrom);
