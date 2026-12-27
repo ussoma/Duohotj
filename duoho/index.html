@@ -408,10 +408,14 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)};
-const rich=s=>{let h=esc(String(s||''));
-  h=h.replace(/﴿([^﴾]+)﴾(?:[ \t]*\(([^()\n]{2,48})\))?/g,(m,a,r)=>`<div class="qv"><div class="qva">﴿${a}﴾</div>${r?`<div class="qvr">— ${r}</div>`:''}</div>`);
-  h=h.replace(/«([^«»\n]{30,})»([.,;:]?)[ \t]*\(([^()\n]*\d[^()\n]*)\)/g,(m,t,p,r)=>`<div class="hd"><div class="hdt">«${t}»</div><div class="hdr">— ${r}</div></div>`);
-  h=h.replace(/\n*(<div class="(?:qv|hd)">)/g,'$1').replace(/(<\/div><\/div>)[ \t]*[.,;:]?[ \t]*\n*/g,'$1');
+const rich=s=>{let h=esc(String(s||''));const P=[];const keep=x=>{P.push(x);return`\u0001${P.length-1}\u0002`};
+  h=h.replace(/﴿([^﴾]+)﴾(?:[ \t]*\(([^()\n]{2,48})\))?/g,(m,a,r)=>keep(`<div class="qv"><div class="qva">﴿${a}﴾</div>${r?`<div class="qvr">— ${r}</div>`:''}</div>`));
+  const HD=(t,r)=>keep(`<div class="hd"><div class="hdt">«${t}»</div>${r?`<div class="hdr">— ${r}</div>`:''}</div>`);
+  h=h.replace(/((?:фармуд|мефармуд|фармуданд|фармудааст|мегуфт|гуфт|гуфтааст|мегӯяд|мегуфтанд|гуфтанд)[^:\n«»]{0,30}:)[ \t]*«([^«»\n]{20,})»(?:[.,;]?[ \t]*\(([^()\n]*\d[^()\n]*)\))?/g,(m,v,t,r)=>v+HD(t,r));
+  h=h.replace(/«([^«»\n]{30,})»[.,;:]?[ \t]*\(([^()\n]*\d[^()\n]*)\)/g,(m,t,r)=>HD(t,r));
+  h=h.replace(/[\u0621-\u064A][\u0621-\u065F\u0670-\u06D3\u0640 ،؛]{24,}[\u0621-\u065F\u0670]/g,m=>keep(`<div class="qv"><div class="qva">${m}</div></div>`));
+  h=h.replace(/\u0001(\d+)\u0002/g,(m,k)=>P[+k]);
+  h=h.replace(/[ \t]*\n*(<div class="(?:qv|hd)">)/g,'$1').replace(/(<\/div><\/div>)[ \t]*[.,;:»]?[ \t]*\n*/g,'$1');
   return h.replace(/\n/g,'<br>')};
 const BSM='بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';const nl=s=>{s=String(s||'');if(s.startsWith(BSM+'\n'))return`<span class="bsm">${esc(BSM)}</span>`+esc(s.slice(BSM.length+1)).replace(/\n/g,'<br>');return esc(s).replace(/\n/g,'<br>')};
 const CHEV='<span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>';
