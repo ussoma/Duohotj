@@ -552,17 +552,17 @@ $('#tbBtn').onclick=()=>{TBs.n++;TBs.total++;if(TBs.goal&&TBs.n>=TBs.goal){try{n
 $('#tbGoal').onchange=e=>{TBs.goal=+e.target.value;TBs.n=0;store('dq_tb',TBs);renderTb()};$('#tbReset').onclick=()=>{TBs.n=0;store('dq_tb',TBs);renderTb()};
 
 /* ---------- fazl ---------- */
-let FZ=null,fzCur=0,fzFrom='home';
-function openFazl(from){fzFrom=from||'home';show('fazl');if(FZ)return drawFazl();
+let FZ=null,fzCur=-1,fzFrom='home';
+function openFazl(from){fzFrom=from||'home';fzCur=-1;show('fazl');if(FZ)return drawFazl();
   fetch('fazl.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{FZ=d;drawFazl()}).catch(()=>{$('#fzBody').innerHTML='<p class="mute">Бор нашуд. Интернетро санҷед.</p>'})}
-function drawFazl(){const S=FZ.secs;
-  $('#fzTabs').innerHTML=S.map((x,i)=>`<button data-i="${i}" class="${i===fzCur?'on':''}">${esc(x.title)}</button>`).join('');
-  $$('#fzTabs button').forEach(b=>b.onclick=()=>{fzCur=+b.dataset.i;drawFazl();scrollTo(0,0)});
+function drawFazl(){const S=FZ.secs;$('#fzTabs').innerHTML='';
+  if(fzCur<0){$('#fzBody').innerHTML='<div class="rows">'+S.map((x,i)=>`<button class="rowi" data-i="${i}"><span class="num">${esc(x.icon||i+1)}</span><span class="tx"><b>${esc(x.title)}</b><span>${esc(x.sub||'')} · ${x.items.length} банд</span></span>${CHEV}</button>`).join('')+'</div>';
+    $$('#fzBody [data-i]').forEach(b=>b.onclick=()=>{fzCur=+b.dataset.i;drawFazl();scrollTo(0,0)});return}
   const c=S[fzCur];
   $('#fzBody').innerHTML=`<div class="fzsec"><span class="fzi">${esc(c.icon||'✧')}</span><div><b>${esc(c.title)}</b><span>${esc(c.sub||'')}</span></div></div><div class="fzlist">`+c.items.map(x=>`<div class="page fzit"><h3>${esc(x.t)}</h3>${x.ar?`<div class="ar">${nl(x.ar)}</div>`:''}<div class="tgt">${rich(x.tg)}</div><div class="src"><b>Манбаъ:</b> ${esc(x.src)}</div>${x.sh?`<div class="fzsh"><div class="fzshh">Шарҳ</div>${rich(x.sh)}</div>`:''}</div>`).join('')+`</div>`+(fzCur<S.length-1?`<div class="pn"><span></span><button class="btn gold sm" id="fzNext">${esc(S[fzCur+1].title)} →</button></div>`:'');
   const n=$('#fzNext');if(n)n.onclick=()=>{fzCur++;drawFazl();scrollTo(0,0)};dzMark($('#fzBody'))}
 $('#fzHome').onclick=()=>openFazl('home');$('#fzMe').onclick=()=>openFazl('me');
-$('#fzBack').onclick=()=>go(fzFrom);
+$('#fzBack').onclick=()=>{if(fzCur>=0){fzCur=-1;drawFazl();scrollTo(0,0)}else go(fzFrom)};
 
 /* ---------- dhikr highlight ---------- */
 let DZ=[];const DZR=/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/;
