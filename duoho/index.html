@@ -211,6 +211,7 @@ h2.sec{font-size:17px;font-weight:800;margin:22px 0 4px}
 .fzit{margin-top:14px}
 .fzit h3{margin:4px 0 10px;font-size:16.5px;color:var(--pri);display:flex;gap:8px;align-items:baseline}
 .fzit h3::before{content:counter(fz);counter-increment:fz;flex:none;min-width:24px;height:24px;border-radius:7px;background:var(--soft);color:var(--gold);font-size:13px;display:grid;place-items:center}
+.ayb{margin-top:14px;padding:14px 14px 10px;border-radius:16px;border:1px solid color-mix(in srgb,var(--arc) 35%,transparent);background:color-mix(in srgb,var(--arc) 6%,transparent)}.ayb .ar{font-size:calc(var(--arfs,28px) * .9)}.ayref{margin-top:8px;font-weight:700;color:var(--arc);font-size:14px}
 .fzit .ar{font-size:calc(var(--arfs,28px) * .82)}
 .fzit .tgt{line-height:1.75;margin-top:10px}
 .fzit .src{margin-top:10px;font-size:13.5px;color:var(--mute)}
@@ -507,6 +508,7 @@ function drawDua(){const d=curDua,ev=ctx.adk==='m'||(!ctx.adk&&d.arM&&isEvening(
     <div class="ar${memo?' memo':''}" style="margin-top:${d.audio?10:0}px">${arH}</div>
     ${S.tr&&tr?`<div class="blk">Талаффуз</div><div class="trl">${nl(tr)}</div>`:''}
     ${S.tg&&tg?`<div class="blk">Тарҷума</div><div class="tgt">${nl(tg)}</div>`:''}
+    ${d.ayat?`<div class="blk">${esc(d.ayatH||'Оятҳои Қуръон')}</div>`+d.ayat.map(a=>`<div class="ayb"><div class="ar">﴿${nl(a.ar)}﴾</div>${S.tr&&a.tr?`<div class="trl">${nl(a.tr)}</div>`:''}${S.tg&&a.tg?`<div class="tgt">${nl(a.tg)}</div>`:''}<div class="ayref">— ${esc(a.ref)}</div></div>`).join(''):''}
     ${d.fadl?`<div class="fadl"><b>Фазилат:</b> ${esc(d.fadl)}</div>`:''}
     <div class="src">${d.n>1?`<div><b>Шумор:</b> ${d.n} бор</div>`:''}${d.src?`<div><b>Манбаъ:</b> ${esc(d.src)}</div>`:''}${d.grade?`<div><span class="grade">${esc(d.grade)}</span></div>`:''}</div>
     ${d.sh?`<div class="fzsh"><div class="fzshh">Шарҳ</div>${nl(d.sh)}</div>`:''}
@@ -524,7 +526,7 @@ function drawDua(){const d=curDua,ev=ctx.adk==='m'||(!ctx.adk&&d.arM&&isEvening(
     if(l===0&&i<L.length-1){drawDua();setTimeout(()=>{curDua=byId(L[i+1]);drawDua();scrollTo(0,0)},450)}else drawDua()};
 }
 $('#duaBack').onclick=()=>{const f=ctx&&ctx.from||'duas';if(f==='duas'){renderDuas();show('duas')}else go(f)};
-async function share(d){const txt=`${d.title}\n\n${d.ar}\n\n${d.tr||''}\n\n${d.tg||''}\n\n${d.src?'Манбаъ: '+d.src:''}\n${location.origin+location.pathname}`;
+async function share(d){const txt=`${d.title}\n\n${d.ar}\n\n${d.tr||''}\n\n${d.tg||''}\n\n${(d.ayat||[]).map(a=>'﴿'+a.ar+'﴾\n'+a.tg+' ('+a.ref+')').join('\n\n')}${d.ayat?'\n\n':''}${d.src?'Манбаъ: '+d.src:''}\n${location.origin+location.pathname}`;
   try{if(navigator.share){await navigator.share({title:d.title,text:txt});return}}catch(e){return}
   try{await navigator.clipboard.writeText(txt);toast('Матн нусха шуд')}catch(e){toast('Нусха нашуд')}}
 
