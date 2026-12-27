@@ -213,6 +213,7 @@ h2.sec{font-size:17px;font-weight:800;margin:22px 0 4px}
 .fzit h3{margin:4px 0 10px;font-size:16.5px;color:var(--pri);display:flex;gap:8px;align-items:baseline}
 .fzit h3::before{content:counter(fz);counter-increment:fz;flex:none;min-width:24px;height:24px;border-radius:7px;background:var(--soft);color:var(--gold);font-size:13px;display:grid;place-items:center}
 mark{background:#ffd84d;color:#1a1300;border-radius:4px;padding:0 2px}.snp{display:block;font-size:13px;opacity:.85;margin:3px 0 2px;line-height:1.45}
+.hon{font-family:"Noto Naskh Arabic",Amiri,serif;font-size:.92em;color:var(--arc);white-space:nowrap}
 .srchbtn{width:42px;height:42px;border-radius:14px;border:1px solid var(--line,rgba(127,127,127,.25));background:var(--card,transparent);display:grid;place-items:center;cursor:pointer;flex:none}
 .srchbtn svg,.srchbox svg{width:22px;height:22px;fill:none;stroke:var(--arc);stroke-width:2.2;stroke-linecap:round}
 .srchbox{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0 4px;padding:14px 16px;border-radius:16px;border:1px solid color-mix(in srgb,var(--arc) 40%,transparent);background:var(--card,transparent);color:inherit;font:inherit;font-size:15px;opacity:.95;cursor:pointer;text-align:left}
@@ -416,6 +417,7 @@ const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)};
 const rich=s=>{let h=esc(String(s||''));const P=[];const keep=x=>{P.push(x);return`\u0001${P.length-1}\u0002`};
   h=h.replace(/﴿([^﴾]+)﴾(?:[ \t]*\(([^()\n]{2,48})\))?/g,(m,a,r)=>keep(`<div class="qv"><div class="qva">﴿${a}﴾</div>${r?`<div class="qvr">— ${r}</div>`:''}</div>`));
+  h=h.replace(/(رَضِيَ اللهُ عَنْهُمَا|رَضِيَ اللهُ عَنْهُ|رَضِيَ اللهُ عَنْهَا|رَحِمَهُ اللهُ|حَفِظَهُ اللهُ|عَلَيْهِمَا السَّلَامُ|عَلَيْهِ السَّلَامُ)/g,m=>keep(`<span class="hon">${m}</span>`));
   const HD=(t,r)=>keep(`<div class="hd"><div class="hdt">«${t}»</div>${r?`<div class="hdr">— ${r}</div>`:''}</div>`);
   h=h.replace(/((?:фармуд|мефармуд|фармуданд|фармудааст|мегуфт|гуфт|гуфтааст|мегӯяд|мегуфтанд|гуфтанд)[^:\n«»]{0,30}:)[ \t]*«([^«»\n]{20,})»(?:[.,;]?[ \t]*\(([^()\n]*\d[^()\n]*)\))?/g,(m,v,t,r)=>v+HD(t,r));
   h=h.replace(/«([^«»\n]{30,})»[.,;:]?[ \t]*\(([^()\n]*\d[^()\n]*)\)/g,(m,t,r)=>HD(t,r));
