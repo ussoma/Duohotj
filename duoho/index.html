@@ -149,6 +149,8 @@ h2.sec{font-size:17px;font-weight:800;margin:22px 0 4px}
   <button class="fzcard" id="fzHome"><span class="fzi">◇</span><span class="tx"><b>Фазилати зикр ва дуо</b><span>Оятҳо, ҳадисҳо ва шарҳи онҳо</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
   <button class="fzcard ds" id="dsHome"><span class="fzi">◆</span><span class="tx"><b>Дарсҳои «Зикр ва дуо»</b><span>Шайх Абдурраззоқ ал-Бадр · шарҳи китоб, дарс ба дарс</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
   <button class="fzcard ds" id="dwHome"><span class="fzi">◈</span><span class="tx"><b>«Дард ва даво»-и Ибнул-Қаййим</b><span>Матни китоб, тарҷума, садо ва шарҳи устод</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
+  <button class="fzcard ds" id="ilHome"><span class="fzi">◆</span><span class="tx"><b>Фазилати илм</b><span>Аҳамияти илм ва талаби он · садо ва шарҳ</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
+  <button class="fzcard ds" id="fqHome"><span class="fzi">◈</span><span class="tx"><b>Фиқҳи исломӣ</b><span>Панҷ бинои Ислом ва аҳкоми ибодат · садо ва шарҳ</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
   <h2 class="sec">Бахшҳо</h2>
   <div class="grid" id="homeCats"></div>
   </div>
@@ -633,9 +635,9 @@ function dwSync(root){const a=root.querySelector('audio');const hs=[...root.quer
     h.onclick=()=>{a.preload='auto';const go=()=>{a.currentTime=sec(h.dataset.t);a.play()};if(a.readyState>0)go();else{a.addEventListener('loadedmetadata',go,{once:true});a.load()}}});
   a.addEventListener('timeupdate',()=>{let cur=null;for(const h of hs)if(sec(h.dataset.t)<=a.currentTime+0.5)cur=h;hs.forEach(h=>h.classList.toggle('now',h===cur))})}
 
-const DSB={zd:'dars',dw:'dawa'};let DSK='zd',DS=null,dsFrom='home',dsCur=0;const DSC={},DSD={};
+const DSB={zd:'dars',dw:'dawa',il:'ilm',fq:'fiqh'};let DSK='zd',DS=null,dsFrom='home',dsCur=0;const DSC={},DSD={};
 function loadDS(){return DSD[DSK]?Promise.resolve(DS=DSD[DSK]):fetch(DSB[DSK]+'/index.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>DS=DSD[DSK]=d)}
-function openDars(from,k){if(from)dsFrom=from;if(k)DSK=k;$('#dsH').textContent=DSK==='dw'?'Дард ва даво':'Дарсҳо';show('dars');loadDS().then(drawDars).catch(()=>{$('#dsList').innerHTML='<p class="mute">Бор нашуд. Интернетро санҷед.</p>'})}
+function openDars(from,k){if(from)dsFrom=from;if(k)DSK=k;$('#dsH').textContent=({dw:'Дард ва даво',il:'Фазилати илм',fq:'Фиқҳи исломӣ'})[DSK]||'Дарсҳо';show('dars');loadDS().then(drawDars).catch(()=>{$('#dsList').innerHTML='<p class="mute">Бор нашуд. Интернетро санҷед.</p>'})}
 function drawDars(){const L=DS.lessons;
   $('#dsList').innerHTML=`<div class="dshero"><div class="b">${esc(DS.book)}</div>${DS.sub?`<div class="t">${esc(DS.sub)}</div>`:''}<div class="s">${esc(DS.sheikh)}</div>${DS.hon?`<div class="hn">${esc(DS.hon)}</div>`:''}${DS.note?`<div class="c" style="margin-top:6px;color:var(--mute);font-size:13px">${esc(DS.note)}</div>`:''}</div><div class="rows">`+L.map((x,i)=>`<button class="rowi" data-ds="${i}"><span class="num">${x.num||(i?i:'М')}</span><span class="tx"><b>${esc(x.n)}</b><span>${esc(x.title)}</span></span>${CHEV}</button>`).join('')+'</div>';
   $$('[data-ds]').forEach(b=>b.onclick=()=>openLesson(+b.dataset.ds))}
@@ -645,7 +647,7 @@ function openLesson(i){dsCur=i;const x=DS.lessons[i];$('#ds1T').textContent=x.n;
   if(DSC[key])return put(DSC[key]);$('#ds1Body').innerHTML='<p class="mute">Бор шуда истодааст…</p>';
   fetch(DSB[DSK]+'/'+x.id+'.html',{cache:'no-cache'}).then(r=>r.text()).then(h=>{DSC[key]=h;put(h)}).catch(()=>{$('#ds1Body').innerHTML='<p class="mute">Бор нашуд.</p>'})}
 $('#dsHome').onclick=()=>openDars('home','zd');$('#dsMe').onclick=()=>openDars('me','zd');
-$('#dwHome').onclick=()=>openDars('home','dw');$('#dwMe').onclick=()=>openDars('me','dw');
+$('#dwHome').onclick=()=>openDars('home','dw');$('#ilHome').onclick=()=>openDars('home','il');$('#fqHome').onclick=()=>openDars('home','fq');$('#dwMe').onclick=()=>openDars('me','dw');
 $('#dsBack').onclick=()=>{document.querySelectorAll('#ds1Body audio').forEach(a=>a.pause());go(dsFrom)};$('#ds1Back').onclick=()=>{document.querySelectorAll('#ds1Body audio').forEach(a=>a.pause());openDars()};
 
 /* ---------- me ---------- */
