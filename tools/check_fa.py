@@ -19,7 +19,7 @@ def cmp(key,tg,fa,part):
     if re.search('[يك]',re.sub(r'\S*[\u064b-\u0652\u0670]\S*','',fa)):err.append(f'{key}: ي/ك-и арабӣ дар матни дарӣ')
     if key not in OK and nums(tg)!=nums(fa):err.append(f'{key}: рақамҳо фарқ мекунанд {nums(tg)} / {nums(fa)}')
     for a,b in('«»','“”','()','﴿﴾'):
-        if fa.count(a)!=fa.count(b):err.append(f'{key}: {a}{b} баробар нестанд')
+        if fa.count(a)-fa.count(b)!=tg.count(a)-tg.count(b):err.append(f'{key}: {a}{b} баробар нестанд')
     if tg.count('\n')!=fa.count('\n'):err.append(f'{key}: шумораи сатрҳо фарқ мекунад')
     if tg.count('ﷺ')!=fa.count('ﷺ'):err.append(f'{key}: шумораи ﷺ фарқ мекунад')
     if key in lock and lock[key]!=H(tg):err.append(f'{key}: матни тоҷикӣ пас аз тарҷума тағйир ёфтааст')
