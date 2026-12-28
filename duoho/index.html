@@ -31,6 +31,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* Матни тоҷикӣ: Noto Serif, 14pt */
 .tgt,.trl,.fadl,.fzsh,.hdt,.lsn,.lsn p,.fzit .tgt,.rowi .snp,.page .src{font-family:"Noto Serif",Georgia,serif}
 .tgt,.trl,.fadl,.fzsh,.hdt,.lsn,.fzit .tgt{font-size:14pt}
+.lsn h3.seek{cursor:pointer;border-radius:10px;padding:4px 6px;margin-left:-6px;margin-right:-6px;transition:background .3s}.lsn h3.seek .tbadge{display:inline-block;font-size:12px;font-weight:600;color:var(--gold,#b8860b);border:1px solid currentColor;border-radius:999px;padding:1px 8px;margin-inline-end:8px;vertical-align:middle;font-family:system-ui,sans-serif}.lsn h3.seek.now{background:rgba(201,162,39,.18)}
 </style>
 <style>
 /* ===== Registon theme overrides ===== */
@@ -625,6 +626,12 @@ function dzMark(root){if(!root)return;if(!DZ.length){DZP.then(()=>{if(DZ.length)
 const DZP=fetch('dz.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{DZ=d}).catch(()=>{});
 
 /* ---------- dars ---------- */
+function dwSync(root){const a=root.querySelector('audio');const hs=[...root.querySelectorAll('h3[data-t]')];if(!a||!hs.length)return;
+  const sec=x=>{const p=x.split(':').map(Number);return p.length>2?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1]};
+  hs.forEach(h=>{h.classList.add('seek');const b=document.createElement('span');b.className='tbadge';b.textContent='▶ '+h.dataset.t;h.prepend(b);
+    h.onclick=()=>{a.preload='auto';const go=()=>{a.currentTime=sec(h.dataset.t);a.play()};if(a.readyState>0)go();else{a.addEventListener('loadedmetadata',go,{once:true});a.load()}}});
+  a.addEventListener('timeupdate',()=>{let cur=null;for(const h of hs)if(sec(h.dataset.t)<=a.currentTime+0.5)cur=h;hs.forEach(h=>h.classList.toggle('now',h===cur))})}
+
 const DSB={zd:'dars',dw:'dawa'};let DSK='zd',DS=null,dsFrom='home',dsCur=0;const DSC={},DSD={};
 function loadDS(){return DSD[DSK]?Promise.resolve(DS=DSD[DSK]):fetch(DSB[DSK]+'/index.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>DS=DSD[DSK]=d)}
 function openDars(from,k){if(from)dsFrom=from;if(k)DSK=k;$('#dsH').textContent=DSK==='dw'?'Дард ва даво':'Дарсҳо';show('dars');loadDS().then(drawDars).catch(()=>{$('#dsList').innerHTML='<p class="mute">Бор нашуд. Интернетро санҷед.</p>'})}
@@ -633,7 +640,7 @@ function drawDars(){const L=DS.lessons;
   $$('[data-ds]').forEach(b=>b.onclick=()=>openLesson(+b.dataset.ds))}
 function openLesson(i){dsCur=i;const x=DS.lessons[i];$('#ds1T').textContent=x.n;show('dars1');const key=DSK+':'+x.id,hasT=i||DS.lessons[0].num;
   const put=h=>{$('#ds1Body').innerHTML=`<article class="lsn"><div class="lhead"><div class="n">${esc(x.n)}${hasT?': '+esc(x.title):''}</div><div class="a">${esc(x.ar)}</div><div class="c">${esc(DS.sheikh)}${DS.hon?`<div class="hn">${esc(DS.hon)}</div>`:''}</div></div>${h}</article><div class="pn">${i>0?`<button class="btn ghost sm" id="dsPrev">← ${esc(DS.lessons[i-1].n)}</button>`:'<span></span>'}${i<DS.lessons.length-1?`<button class="btn gold sm" id="dsNext">${esc(DS.lessons[i+1].n)} →</button>`:''}</div>`;
-    dzMark($('#ds1Body'));const p=$('#dsPrev'),n=$('#dsNext');if(p)p.onclick=()=>openLesson(i-1);if(n)n.onclick=()=>openLesson(i+1);scrollTo(0,0)};
+    dzMark($('#ds1Body'));dwSync($('#ds1Body'));const p=$('#dsPrev'),n=$('#dsNext');if(p)p.onclick=()=>openLesson(i-1);if(n)n.onclick=()=>openLesson(i+1);scrollTo(0,0)};
   if(DSC[key])return put(DSC[key]);$('#ds1Body').innerHTML='<p class="mute">Бор шуда истодааст…</p>';
   fetch(DSB[DSK]+'/'+x.id+'.html',{cache:'no-cache'}).then(r=>r.text()).then(h=>{DSC[key]=h;put(h)}).catch(()=>{$('#ds1Body').innerHTML='<p class="mute">Бор нашуд.</p>'})}
 $('#dsHome').onclick=()=>openDars('home','zd');$('#dsMe').onclick=()=>openDars('me','zd');
