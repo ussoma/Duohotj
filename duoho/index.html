@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
 <link rel="icon" href="icon-192.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fira+Sans:wght@400;500;600;700;800&family=Reem+Kufi:wght@500;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fira+Sans:wght@400;500;600;700;800&family=Reem+Kufi:wght@500;700&family=Noto+Naskh+Arabic:wght@400;700&family=Vazirmatn:wght@400;600;800&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE  calm, devotional; sister of the «Арабия» app ("Registon" style)
    IDEA   Registan tilework: lapis panels, gold borders, girih circle lattice
@@ -82,6 +82,15 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .ed .card2 h3,.blk{color:var(--gold)}
 .bar{border-bottom:1px solid var(--line)}
 </style>
+<script src="fa.js?v=1"></script>
+<style>
+html.fa body{font-family:Vazirmatn,"Noto Naskh Arabic",system-ui,sans-serif}
+html.fa .tgt,html.fa .trl,html.fa .lsn p,html.fa .fadl,html.fa .src,html.fa .fzsh{unicode-bidi:plaintext;text-align:start}
+html.fa .chev svg,html.fa .back svg,html.fa .srchbtn+.lang{transform:none}
+html.fa .chev svg,html.fa .back svg{transform:scaleX(-1)}
+.langbtn{border:1px solid var(--line);background:var(--card);color:var(--pri);border-radius:999px;padding:6px 11px;font:700 13px/1 Vazirmatn,system-ui,sans-serif;cursor:pointer;margin-inline-end:6px}
+#today{display:none!important}
+</style>
 </head>
 <body>
 
@@ -137,7 +146,7 @@ h2.sec{font-size:17px;font-weight:800;margin:22px 0 4px}
 .gcat b{font-weight:700;line-height:1.3;font-size:15px}.gcat span{font-size:12.5px;color:var(--mute)}
 </style>
 <section id="v-home" class="view">
-  <header class="top"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="st" d="M4 38V19C4 9 11 3 20 1c9 2 16 8 16 18v19z"/><text x="20" y="29" text-anchor="middle">د</text></svg></span><div style="flex:1"><b>Дуоҳои саҳеҳ</b><span id="greet"></span></div><button class="srchbtn" id="srchBtn" aria-label="Ҷустуҷӯ"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></header>
+  <header class="top"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="st" d="M4 38V19C4 9 11 3 20 1c9 2 16 8 16 18v19z"/><text x="20" y="29" text-anchor="middle">د</text></svg></span><div style="flex:1"><b>Дуоҳои саҳеҳ</b><span id="greet"></span></div><button class="langbtn" id="langBtn" onclick="setLang(LANG==='fa'?'tg':'fa')"></button><button class="srchbtn" id="srchBtn" aria-label="Ҷустуҷӯ"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></header>
   <div class="wrap">
   <div class="hero"><svg class="girih" aria-hidden="true"><defs><pattern id="gr" width="64" height="64" patternUnits="userSpaceOnUse"><g fill="none" stroke="currentColor" stroke-width="1"><circle cx="32" cy="32" r="22"/><circle cx="0" cy="0" r="22"/><circle cx="64" cy="0" r="22"/><circle cx="0" cy="64" r="22"/><circle cx="64" cy="64" r="22"/><circle cx="32" cy="32" r="8"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#gr)"/></svg><p class="hero-ar" lang="ar">اُدْعُونِي</p><h2 class="hero-t">Маро бихонед.</h2><p class="hero-s">«Маро бихонед, то шуморо иҷобат кунам» (Ғофир 40:60). Дуоҳо ва азкори саҳеҳ аз Қуръон ва суннат.</p></div>
   <button class="today" id="today"></button>
@@ -340,6 +349,7 @@ mark{background:#ffd84d;color:#1a1300;border-radius:4px;padding:0 2px}.snp{displ
       <div><label for="sFont">Андозаи ҳарфи арабӣ <span id="sFontV" class="mute"></span></label><input type="range" id="sFont" min="20" max="44" style="width:100%;accent-color:var(--pri)"></div>
       <label>Талаффуз (кириллӣ) <input type="checkbox" id="sTr"></label>
       <label>Тарҷумаи тоҷикӣ <input type="checkbox" id="sTg"></label>
+      <label>Забон <select id="sLang" style="width:auto" onchange="setLang(this.value)"><option value="tg">Тоҷикӣ</option><option value="fa">دری</option></select></label>
       <label>Мавзӯъ <select id="sTheme" style="width:auto"><option value="">Мисли телефон</option><option value="light">Равшан</option><option value="dark">Торик</option></select></label>
     </div>
   </div>
@@ -489,7 +499,7 @@ function sky(){const h=new Date().getHours();const night=h>=19||h<5,dawn=h>=5&&h
 function dayIndex(){const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
 function dailyDua(){const L=items().filter(x=>x.daily!==false);return L.length?L[dayIndex()%L.length]:null}
 function renderHome(){const h=new Date().getHours();
-  $('#greet').textContent=(h<5?'Шаби хуш':h<11?'Субҳ ба хайр':h<17?'Рӯз ба хайр':'Шом ба хайр')+' · '+new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+  $('#greet').textContent=(h<5?'Шаби хуш':h<11?'Субҳ ба хайр':h<17?'Рӯз ба хайр':'Шом ба хайр')+' · '+new Date().toLocaleDateString(LANG==='fa'?'fa-AF':'ru-RU',{day:'numeric',month:'long'});
   const d=dailyDua();
   $('#today').innerHTML=d?`<span class="lab"><i></i>ДУОИ РӮЗ</span><b>${esc(d.title)}</b><span class="go"><span>Кушодан</span>${CHEV}</span>`:`<span class="lab"><i></i>ДУОИ РӮЗ</span><b>Ба зудӣ дуоҳои саҳеҳ илова мешаванд</b><span class="go"><span class="mute">Ҳар рӯз як дуои нав</span></span>`;
   $('#today').onclick=()=>{if(d)openDua(d.id,{from:'home'})};
@@ -643,13 +653,14 @@ function openDars(from,k){if(from)dsFrom=from;if(k)DSK=k;$('#dsH').textContent=(
 function drawDars(){const L=DS.lessons;
   $('#dsList').innerHTML=`<div class="dshero"><div class="b">${esc(DS.book)}</div>${DS.sub?`<div class="t">${esc(DS.sub)}</div>`:''}<div class="s">${esc(DS.sheikh)}</div>${DS.hon?`<div class="hn">${esc(DS.hon)}</div>`:''}${DS.note?`<div class="c" style="margin-top:6px;color:var(--mute);font-size:13px">${esc(DS.note)}</div>`:''}</div><div class="rows">`+L.map((x,i)=>`<button class="rowi" data-ds="${i}"><span class="num">${x.num||(i?i:'М')}</span><span class="tx"><b>${esc(x.n)}</b><span>${esc(x.title)}</span></span>${CHEV}</button>`).join('')+'</div>';
   $$('[data-ds]').forEach(b=>b.onclick=()=>openLesson(+b.dataset.ds))}
-function openLesson(i){dsCur=i;const x=DS.lessons[i];$('#ds1T').textContent=x.n;show('dars1');const key=DSK+':'+x.id,hasT=i||DS.lessons[0].num;
+function openLesson(i){dsCur=i;const x=DS.lessons[i];$('#ds1T').textContent=x.n;show('dars1');const key=DSK+':'+x.id+(LANG==='fa'&&x.fa?':fa':''),hasT=i||DS.lessons[0].num;
   const put=h=>{$('#ds1Body').innerHTML=`<article class="lsn"><div class="lhead"><div class="n">${esc(x.n)}${hasT?': '+esc(x.title):''}</div><div class="a">${esc(x.ar)}</div><div class="c">${esc(DS.sheikh)}${DS.hon?`<div class="hn">${esc(DS.hon)}</div>`:''}</div></div>${h}</article><div class="pn">${i>0?`<button class="btn ghost sm" id="dsPrev">← ${esc(DS.lessons[i-1].n)}</button>`:'<span></span>'}${i<DS.lessons.length-1?`<button class="btn gold sm" id="dsNext">${esc(DS.lessons[i+1].n)} →</button>`:''}</div>`;
     dzMark($('#ds1Body'));dwSync($('#ds1Body'));const p=$('#dsPrev'),n=$('#dsNext');if(p)p.onclick=()=>openLesson(i-1);if(n)n.onclick=()=>openLesson(i+1);scrollTo(0,0)};
   if(DSC[key])return put(DSC[key]);$('#ds1Body').innerHTML='<p class="mute">Бор шуда истодааст…</p>';
-  fetch(DSB[DSK]+'/'+x.id+'.html',{cache:'no-cache'}).then(r=>r.text()).then(h=>{DSC[key]=h;put(h)}).catch(()=>{$('#ds1Body').innerHTML='<p class="mute">Бор нашуд.</p>'})}
+  fetch(DSB[DSK]+'/'+x.id+(LANG==='fa'&&x.fa?'.fa':'')+'.html',{cache:'no-cache'}).then(r=>r.text()).then(h=>{DSC[key]=h;put(h)}).catch(()=>{$('#ds1Body').innerHTML='<p class="mute">Бор нашуд.</p>'})}
 $('#dsMe').onclick=()=>openDars('me','zd');
 $('#libHome').onclick=()=>go('lib');
+$('#langBtn').textContent=LANG==='fa'?'Тоҷ':'دری';$('#sLang').value=LANG;
 const LIBG=[['Шайх Абдурраззоқ ал-Бадр','حَفِظَهُ اللهُ',[['zd','Дарсҳои «Зикр ва дуо»','Шарҳи китоби «Аз-зикр ва-д-дуъо»']]],
  ['Устод Муҳаммад Ворис Муниб','حَفِظَهُ اللهُ',[['dw','«Дард ва даво»','Китоби Имом Ибнул-Қаййим رَحِمَهُ اللهُ'],['fq','Фиқҳи исломӣ','Фазилати илм ва дарсҳои фиқҳ']]],
  ['Устод Абӯабдурраҳмон','حَفِظَهُ اللهُ',[['md','Мадхал ба улуми шаръӣ','Китоби «Мадхал ило улум-иш-шариъа»']]]];
