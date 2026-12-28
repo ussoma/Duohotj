@@ -41,7 +41,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .girih{position:absolute;inset:0;width:100%;height:100%;color:#e2bc63;opacity:.16;z-index:-1;pointer-events:none}
 .hero{position:relative;overflow:hidden;margin:14px 0 18px;padding:24px 22px 22px;border-radius:24px;background:radial-gradient(120% 90% at 100% 0,#2a4196 0,var(--lapis) 55%,#121f52 100%);color:#eef2ff;isolation:isolate}
 .hero::after{content:"";position:absolute;inset:8px;border:1px solid color-mix(in srgb,#e2bc63 45%,transparent);border-radius:18px;pointer-events:none}
-.hero-ar{font-family:"Reem Kufi",Amiri,serif;font-weight:700;font-size:clamp(54px,16vw,96px);line-height:1.05;margin:0;direction:rtl;text-align:right;color:#f3d98a;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.hero-ar{font-family:"Reem Kufi",Amiri,serif;font-weight:700;font-size:clamp(54px,16vw,96px);line-height:1.5;margin:0;direction:rtl;text-align:right;color:#f3d98a;text-shadow:0 2px 0 rgba(0,0,0,.25)}
 .hero-t{font-size:clamp(26px,7vw,36px);margin:8px 0 2px;color:#fff;font-weight:800;line-height:1.1}
 .hero-s{margin:0;max-width:36ch;color:#c9d3f2;font-size:15px}
 h2.sec{display:flex;align-items:center;gap:8px;font-weight:700}
@@ -90,6 +90,8 @@ html.fa .chev svg,html.fa .back svg,html.fa .srchbtn+.lang{transform:none}
 html.fa .chev svg,html.fa .back svg{transform:scaleX(-1)}
 .langbtn{border:1px solid var(--line);background:var(--card);color:var(--pri);border-radius:999px;padding:6px 11px;font:700 13px/1 Vazirmatn,system-ui,sans-serif;cursor:pointer;margin-inline-end:6px}
 #today{display:none!important}
+html.fa .cyr{display:none}
+.nofa{border:1px solid var(--gold);border-radius:14px;padding:10px 12px;margin:0 0 14px;font-size:14px;direction:rtl;text-align:right}
 </style>
 </head>
 <body>
@@ -347,7 +349,7 @@ mark{background:#ffd84d;color:#1a1300;border-radius:4px;padding:0 2px}.snp{displ
     <h2 class="sec">Танзимот</h2>
     <div class="set">
       <div><label for="sFont">Андозаи ҳарфи арабӣ <span id="sFontV" class="mute"></span></label><input type="range" id="sFont" min="20" max="44" style="width:100%;accent-color:var(--pri)"></div>
-      <label>Талаффуз (кириллӣ) <input type="checkbox" id="sTr"></label>
+      <label class="cyr">Талаффуз (кириллӣ) <input type="checkbox" id="sTr"></label>
       <label>Тарҷумаи тоҷикӣ <input type="checkbox" id="sTg"></label>
       <label>Забон <select id="sLang" style="width:auto" onchange="setLang(this.value)"><option value="tg">Тоҷикӣ</option><option value="fa">دری</option></select></label>
       <label>Мавзӯъ <select id="sTheme" style="width:auto"><option value="">Мисли телефон</option><option value="light">Равшан</option><option value="dark">Торик</option></select></label>
@@ -446,9 +448,9 @@ const rich=s=>{let h=esc(String(s||''));const P=[];const keep=x=>{P.push(x);retu
   h=h.replace(/﴿([^﴾]+)﴾(?:[ \t]*\(([^()\n]{2,48})\))?/g,(m,a,r)=>keep(`<div class="qv"><div class="qva">﴿${a}﴾</div>${r?`<div class="qvr">— ${r}</div>`:''}</div>`));
   h=h.replace(/(رَضِيَ اللهُ عَنْهُمَا|رَضِيَ اللهُ عَنْهُ|رَضِيَ اللهُ عَنْهَا|رَحِمَهُ اللهُ|حَفِظَهُ اللهُ|عَلَيْهِمَا السَّلَامُ|عَلَيْهِ السَّلَامُ)/g,m=>keep(`<span class="hon">${m}</span>`));
   const HD=(t,r)=>keep(`<div class="hd"><div class="hdt">«${t}»</div>${r?`<div class="hdr">— ${r}</div>`:''}</div>`);
-  h=h.replace(/((?:фармуд|мефармуд|фармуданд|фармудааст|мегуфт|гуфт|гуфтааст|мегӯяд|мегуфтанд|гуфтанд)[^:\n«»]{0,30}:)[ \t]*«([^«»\n]{20,})»(?:[.,;]?[ \t]*\(([^()\n]*\d[^()\n]*)\))?/g,(m,v,t,r)=>v+HD(t,r));
-  h=h.replace(/«([^«»\n]{30,})»[.,;:]?[ \t]*\(([^()\n]*\d[^()\n]*)\)/g,(m,t,r)=>HD(t,r));
-  h=h.replace(/[\u0621-\u064A][\u0621-\u065F\u0670-\u06D3\u0640 ،؛]{24,}[\u0621-\u065F\u0670]/g,m=>keep(`<div class="qv"><div class="qva">${m}</div></div>`));
+  h=h.replace(/((?:фармуд|мефармуд|фармуданд|фармудааст|мегуфт|гуфт|гуфтааст|мегӯяд|мегуфтанд|гуфтанд|فرمود|می‌فرمود|فرمودند|گفت|می‌گفت|گفته است|می‌گوید|گفتند)[^:\n«»]{0,30}:)[ \t]*«([^«»\n]{20,})»(?:[.,;]?[ \t]*\(([^()\n]*[\d۰-۹][^()\n]*)\))?/g,(m,v,t,r)=>v+HD(t,r));
+  h=h.replace(/«([^«»\n]{30,})»[.,;:]?[ \t]*\(([^()\n]*[\d۰-۹][^()\n]*)\)/g,(m,t,r)=>HD(t,r));
+  if(LANG!=='fa')h=h.replace(/[\u0621-\u064A][\u0621-\u065F\u0670-\u06D3\u0640 ،؛]{24,}[\u0621-\u065F\u0670]/g,m=>keep(`<div class="qv"><div class="qva">${m}</div></div>`));
   h=h.replace(/\u0001(\d+)\u0002/g,(m,k)=>P[+k]);
   h=h.replace(/[ \t]*\n*(<div class="(?:qv|hd)">)/g,'$1').replace(/(<\/div><\/div>)[ \t]*[.,;:»]?[ \t]*\n*/g,'$1');
   return h.replace(/\n/g,'<br>')};
@@ -456,13 +458,19 @@ const BSM='بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِي
 const CHEV='<span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>';
 const CAT_COL=['#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e','#1c2e6e'];
 const DEFAULT_CATS=[{id:'wake',name:'Бедор шудан аз хоб',icon:'☀'},{id:'khala',name:'Ҳоҷатхона',icon:'◌'},{id:'wudu',name:'Таҳорат',icon:'◍'},{id:'clothes',name:'Либос',icon:'▣'},{id:'home',name:'Баромадан аз хона ва даромадан ба он',icon:'⌂'},{id:'masjid',name:'Масҷид',icon:'🕌'},{id:'azon',name:'Азон ва иқомат',icon:'◎'},{id:'namaz',name:'Азкори дохили намоз',icon:'۩'},{id:'salah',name:'Пас аз саломи намоз',icon:'◈'},{id:'azkor',name:'Азкори субҳ',icon:'☀'},{id:'food',name:'Хӯрок ва нӯшиданӣ',icon:'◒'},{id:'host',name:'Меҳмонӣ',icon:'◓'},{id:'adab',name:'Салом ва маҷлис',icon:'○'},{id:'atsa',name:'Атса ва хамёза',icon:'◦'},{id:'muomala',name:'Бозор ва муомила бо мардум',icon:'⚖'},{id:'travel',name:'Сафар',icon:'✈'},{id:'azkor_m',name:'Азкори шом',icon:'☾'},{id:'evening',name:'Шомгоҳ: дар, чароғ ва зарфҳо',icon:'◐'},{id:'sleep',name:'Пеш аз хоб',icon:'☾'},{id:'night',name:'Бедор шудан дар шаб ва таҳаҷҷуд',icon:'◑'},{id:'dream',name:'Хоб дидан ва тарсидан дар хоб',icon:'◔'},{id:'ruza',name:'Рӯза ва ифтор',icon:'◕'},{id:'hilal',name:'Дидани ҳилол',icon:'☽'},{id:'qadr',name:'Шаби Қадр',icon:'◇'},{id:'nikah',name:'Никоҳ ва ҳамсар',icon:'❀'},{id:'child',name:'Ҳифзи фарзанд',icon:'◍'},{id:'tabiat',name:'Борон ва истисқо',icon:'☂'},{id:'wind',name:'Шамол ва раъд',icon:'≈'},{id:'kusuf',name:'Гирифтани офтоб ва моҳ',icon:'◐'},{id:'animals',name:'Овози ҳайвонот',icon:'◦'},{id:'hard',name:'Ғам, андӯҳ ва сахтӣ',icon:'♡'},{id:'dayn',name:'Қарз',icon:'▢'},{id:'aduw',name:'Тарс аз душман',icon:'⛨'},{id:'istikhara',name:'Истихора',icon:'◇'},{id:'anger',name:'Хашм',icon:'○'},{id:'shaytan',name:'Ҳифз аз шайтон ва васваса',icon:'⛨'},{id:'ruqya',name:'Беморӣ ва руқя',icon:'◈'},{id:'death',name:'Наздики марг',icon:'⚘'},{id:'taziya',name:'Таъзия',icon:'⚘'},{id:'mayyit',name:'Ҷаноза ва дафн',icon:'⚘'},{id:'qubur',name:'Зиёрати қабристон',icon:'⚘'},{id:'quran',name:'Дуоҳо аз Қуръон',icon:'◆'},{id:'nabawi',name:'Дуоҳои ҷомеи Паёмбар ﷺ',icon:'◆'},{id:'ilm',name:'Дуоҳои толиби илм',icon:'✎'},{id:'dhikr',name:'Зикрҳо ва фазилати онҳо',icon:'◇'}];
-let DB=load('dq_db',{cats:DEFAULT_CATS,items:[]});
+/* Дарӣ: матнҳо аз duas.fa.json (бо id) гирифта мешаванд; duas.json (тоҷикӣ) асл мемонад */
+let FAD=LANG==='fa'?load('dq_fa',{}):null;
+const NOSH='<p class="mute" style="margin:14px 0 0">شرح این بخش به زودی به دری افزوده می‌شود.</p>';
+const loc=d=>FAD?{...d,items:(d.items||[]).map(x=>{const f=FAD[x.id];if(!f)return x;const o={...x,...f,sh:f.sh||'',nosh:!!x.sh&&!f.sh};if(x.ayat)o.ayat=x.ayat.map((a,i)=>({...a,...((f.ayat||[])[i]||{})}));return o})}:d;
+let DB=loc(load('dq_db',{cats:DEFAULT_CATS,items:[]}));
 let fav=new Set(load('dq_fav',[])),learned=new Set(load('dq_learn',[]));
 let S=Object.assign({fs:28,tr:true,tg:true,theme:''},load('dq_set',{}));
+const showTr=()=>S.tr&&LANG!=='fa';/* талаффузи кириллӣ барои хонандаи дарӣ лозим нест */
 
 async function fetchDB(){
+  if(FAD)try{const r=await fetch('duas.fa.json',{cache:'no-cache'});if(r.ok){FAD=await r.json();store('dq_fa',FAD)}}catch(e){}
   const urls=[`https://raw.githubusercontent.com/${OWNER}/${REPO}/main/${FILE}?t=${Date.now()}`,`${LOCAL}?t=${Date.now()}`];
-  for(const u of urls){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const d=await r.json();if(d&&Array.isArray(d.items)){DB=d;if(!DB.cats||!DB.cats.length)DB.cats=DEFAULT_CATS;store('dq_db',DB);return true}}catch(e){}}
+  for(const u of urls){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const d=await r.json();if(d&&Array.isArray(d.items)){if(!d.cats||!d.cats.length)d.cats=DEFAULT_CATS;store('dq_db',d);DB=loc(d);return true}}catch(e){}}
   return false}
 const items=()=>DB.items||[];const byId=id=>items().find(x=>x.id===id);
 const catName=id=>(DB.cats.find(c=>c.id===id)||{}).name||'';
@@ -499,7 +507,7 @@ function sky(){const h=new Date().getHours();const night=h>=19||h<5,dawn=h>=5&&h
 function dayIndex(){const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
 function dailyDua(){const L=items().filter(x=>x.daily!==false);return L.length?L[dayIndex()%L.length]:null}
 function renderHome(){const h=new Date().getHours();
-  $('#greet').textContent=(h<5?'Шаби хуш':h<11?'Субҳ ба хайр':h<17?'Рӯз ба хайр':'Шом ба хайр')+' · '+new Date().toLocaleDateString(LANG==='fa'?'fa-AF':'ru-RU',{day:'numeric',month:'long'});
+  $('#greet').textContent=(h<5?'Шаби хуш':h<11?'Субҳ ба хайр':h<17?'Рӯз ба хайр':'Шом ба хайр')+' · '+(LANG==='fa'?new Date().toLocaleDateString('fa-AF',{day:'numeric',month:'long'}):new Date().getDate()+' '+['январ','феврал','март','апрел','май','июн','июл','август','сентябр','октябр','ноябр','декабр'][new Date().getMonth()]);
   const d=dailyDua();
   $('#today').innerHTML=d?`<span class="lab"><i></i>ДУОИ РӮЗ</span><b>${esc(d.title)}</b><span class="go"><span>Кушодан</span>${CHEV}</span>`:`<span class="lab"><i></i>ДУОИ РӮЗ</span><b>Ба зудӣ дуоҳои саҳеҳ илова мешаванд</b><span class="go"><span class="mute">Ҳар рӯз як дуои нав</span></span>`;
   $('#today').onclick=()=>{if(d)openDua(d.id,{from:'home'})};
@@ -529,8 +537,8 @@ $('#adkReset').onclick=()=>{delete adkLeft[adkKey()];saveAdk();renderAdk()};
 
 /* ---------- categories & list ---------- */
 let curCat=null;
-const normQ=s=>String(s||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ҳ/g,'х').replace(/ӣ/g,'и').replace(/ӯ/g,'у').replace(/ҷ/g,'ч').replace(/қ/g,'к').replace(/ғ/g,'г').replace(/ё/g,'е').replace(/[«»"“”().,:;!?—–-]/g,' ');
-const nch=c=>{const l=c.toLowerCase();if(/[\u064B-\u065F\u0670\u0640]/.test(l))return'';if(/[أإآٱ]/.test(l))return'ا';const M={'ى':'ي','ة':'ه','ҳ':'х','ӣ':'и','ӯ':'у','ҷ':'ч','қ':'к','ғ':'г','ё':'е'};if(M[l])return M[l];if(/[«»"“”().,:;!?—–\-]/.test(l))return' ';return l};
+const normQ=s=>String(s||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىی]/g,'ي').replace(/ک/g,'ك').replace(/\u200c/g,'').replace(/[ةۀ]/g,'ه').replace(/ҳ/g,'х').replace(/ӣ/g,'и').replace(/ӯ/g,'у').replace(/ҷ/g,'ч').replace(/қ/g,'к').replace(/ғ/g,'г').replace(/ё/g,'е').replace(/[«»"“”().,:;!?—–-]/g,' ');
+const nch=c=>{const l=c.toLowerCase();if(/[\u064B-\u065F\u0670\u0640\u200c]/.test(l))return'';if(/[أإآٱ]/.test(l))return'ا';const M={'ى':'ي','ی':'ي','ک':'ك','ۀ':'ه','ة':'ه','ҳ':'х','ӣ':'и','ӯ':'у','ҷ':'ч','қ':'к','ғ':'г','ё':'е'};if(M[l])return M[l];if(/[«»"“”().,:;!?—–\-]/.test(l))return' ';return l};
 const nmap=s=>{let n='',ix=[];for(let i=0;i<s.length;i++){const r=nch(s[i]);for(const ch of r){n+=ch;ix.push(i)}}return{n,ix}};
 const findW=(s,w)=>{const {n,ix}=nmap(String(s||''));const R=[];let m;const re=new RegExp('(?:^|\\s)('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','g');while((m=re.exec(n))){const a=m.index+m[0].length-m[1].length;R.push([ix[a],ix[a+m[1].length-1]+1]);if(m[0].length===0)re.lastIndex++}return R};
 const hl=(s,ws)=>{s=String(s||'');let R=[];ws.forEach(w=>R=R.concat(findW(s,w)));if(!R.length)return esc(s);R.sort((a,b)=>a[0]-b[0]);let o='',p=0;R.forEach(([a,b])=>{if(a<p)return;o+=esc(s.slice(p,a))+'<mark>'+esc(s.slice(a,b))+'</mark>';p=b});return o+esc(s.slice(p))};
@@ -553,7 +561,7 @@ function renderDuas(){const q=$('#q').value.trim().toLowerCase();$('#catBack').c
 }
 $('#q').oninput=renderDuas;$('#srchBtn').onclick=openSearch;$('#srchBox').onclick=openSearch;
 $('#catBack').onclick=()=>{curCat=null;$('#q').value='';renderDuas()};
-function printList(L,t){$('#printArea').innerHTML=`<h1>${esc(t)}</h1>`+L.map(d=>`<div class="pd"><b>${esc(d.title)}</b>${d.n>1?` (${d.n} бор)`:''}<div class="ar">${nl(d.ar)}</div><i>${nl(d.tr||'')}</i><div>${nl(d.tg||'')}</div><small>${esc(d.src||'')}${d.grade?' · '+esc(d.grade):''}</small></div>`).join('');setTimeout(()=>window.print(),100)}
+function printList(L,t){$('#printArea').innerHTML=`<h1>${esc(t)}</h1>`+L.map(d=>`<div class="pd"><b>${esc(d.title)}</b>${d.n>1?` (${trFa(d.n+' бор')})`:''}<div class="ar">${nl(d.ar)}</div><i>${showTr()?nl(d.tr||''):''}</i><div>${nl(d.tg||'')}</div><small>${esc(d.src||'')}${d.grade?' · '+esc(d.grade):''}</small></div>`).join('');setTimeout(()=>window.print(),100)}
 
 /* ---------- dua reader (Arabic shown only here) ---------- */
 let ctx=null,curDua=null,memo=false;
@@ -568,13 +576,13 @@ function drawDua(){const d=curDua,ev=ctx.adk==='m'||(!ctx.adk&&d.arM&&isEvening(
   $('#duaBody').innerHTML=`<div class="page">
     ${d.audio?`<audio class="player" controls preload="none" src="${esc(d.audio)}"></audio>`:''}
     <div class="ar${memo?' memo':''}" style="margin-top:${d.audio?10:0}px">${arH}</div>
-    ${S.tr&&tr?`<div class="blk">Талаффуз</div><div class="trl">${nl(tr)}</div>`:''}
+    ${showTr()&&tr?`<div class="blk">Талаффуз</div><div class="trl">${nl(tr)}</div>`:''}
     ${S.tg&&tg?`<div class="blk">Тарҷума</div><div class="tgt">${rich(tg)}</div>`:''}
-    ${d.ayat?`<div class="blk">${esc(d.ayatH||'Оятҳои Қуръон')}</div>`+d.ayat.map(a=>`<div class="ayb"><div class="ar">﴿${nl(a.ar)}﴾</div>${S.tr&&a.tr?`<div class="trl">${nl(a.tr)}</div>`:''}${S.tg&&a.tg?`<div class="tgt">${nl(a.tg)}</div>`:''}<div class="ayref">— ${esc(a.ref)}</div></div>`).join(''):''}
+    ${d.ayat?`<div class="blk">${esc(d.ayatH||'Оятҳои Қуръон')}</div>`+d.ayat.map(a=>`<div class="ayb"><div class="ar">﴿${nl(a.ar)}﴾</div>${showTr()&&a.tr?`<div class="trl">${nl(a.tr)}</div>`:''}${S.tg&&a.tg?`<div class="tgt">${nl(a.tg)}</div>`:''}<div class="ayref">— ${esc(a.ref)}</div></div>`).join(''):''}
     ${d.fadl?`<div class="fadl"><b>Фазилат:</b> ${rich(d.fadl)}</div>`:''}
     <div class="src">${d.n>1?`<div><b>Шумор:</b> ${d.n} бор</div>`:''}${d.src?`<div><b>Манбаъ:</b> ${esc(d.src)}</div>`:''}${d.grade?`<div><span class="grade">${esc(d.grade)}</span></div>`:''}</div>
-    ${d.sh?`<div class="fzsh"><div class="fzshh">Шарҳ</div>${rich(d.sh)}</div>`:''}
-    ${d.arM&&!ctx.adk?`<details style="margin-top:14px"><summary style="cursor:pointer;color:var(--pri);font-weight:700">${ev?'Шакли субҳ':'Шакли шом'}</summary><div class="ar" style="margin-top:8px">${nl(ev?d.ar:d.arM)}</div>${S.tr?`<div class="trl">${nl((ev?d.tr:d.trM)||'')}</div>`:''}${S.tg?`<div class="tgt">${nl((ev?d.tg:d.tgM)||'')}</div>`:''}</details>`:''}
+    ${d.sh?`<div class="fzsh"><div class="fzshh">Шарҳ</div>${rich(d.sh)}</div>`:d.nosh?NOSH:''}
+    ${d.arM&&!ctx.adk?`<details style="margin-top:14px"><summary style="cursor:pointer;color:var(--pri);font-weight:700">${ev?'Шакли субҳ':'Шакли шом'}</summary><div class="ar" style="margin-top:8px">${nl(ev?d.ar:d.arM)}</div>${showTr()?`<div class="trl">${nl((ev?d.tr:d.trM)||'')}</div>`:''}${S.tg?`<div class="tgt">${nl((ev?d.tg:d.tgM)||'')}</div>`:''}</details>`:''}
     ${counter}</div>
     <div class="acts"><button id="aLearn" class="${learned.has(d.id)?'on':''}">${learned.has(d.id)?'✓ Ёд гирифтам':'Ёд гирифтам'}</button><button id="aFav" class="${fav.has(d.id)?'on':''}" aria-label="Дӯстдошта">♥</button><button id="aMemo" class="${memo?'on':''}">Аз ёд</button><button id="aShare" aria-label="Мубодила">⤴</button></div>
     ${L.length>1?`<div class="pn"><button class="btn ghost sm" id="pPrev" ${i<=0?'disabled':''}>← Пеш</button><span class="mute" style="align-self:center">${i+1} / ${L.length}</span><button class="btn ghost sm" id="pNext" ${i>=L.length-1?'disabled':''}>Баъд →</button></div>`:''}`;
@@ -588,7 +596,7 @@ function drawDua(){const d=curDua,ev=ctx.adk==='m'||(!ctx.adk&&d.arM&&isEvening(
     if(l===0&&i<L.length-1){drawDua();setTimeout(()=>{curDua=byId(L[i+1]);drawDua();scrollTo(0,0)},450)}else drawDua()};
 }
 $('#duaBack').onclick=()=>{const f=ctx&&ctx.from||'duas';if(f==='duas'){renderDuas();show('duas')}else go(f)};
-async function share(d){const txt=`${d.title}\n\n${d.ar}\n\n${d.tr||''}\n\n${d.tg||''}\n\n${(d.ayat||[]).map(a=>'﴿'+a.ar+'﴾\n'+a.tg+' ('+a.ref+')').join('\n\n')}${d.ayat?'\n\n':''}${d.src?'Манбаъ: '+d.src:''}\n${location.origin+location.pathname}`;
+async function share(d){const txt=`${d.title}\n\n${d.ar}\n\n${showTr()&&d.tr?d.tr+'\n\n':''}${d.tg||''}\n\n${(d.ayat||[]).map(a=>'﴿'+a.ar+'﴾\n'+a.tg+' ('+a.ref+')').join('\n\n')}${d.ayat?'\n\n':''}${d.src?trFa('Манбаъ:')+' '+d.src:''}\n${location.origin+location.pathname}`;
   try{if(navigator.share){await navigator.share({title:d.title,text:txt});return}}catch(e){return}
   try{await navigator.clipboard.writeText(txt);toast('Матн нусха шуд')}catch(e){toast('Нусха нашуд')}}
 
@@ -605,12 +613,14 @@ $('#tbGoal').onchange=e=>{TBs.goal=+e.target.value;TBs.n=0;store('dq_tb',TBs);re
 /* ---------- fazl ---------- */
 let FZ=null,fzCur=-1,fzFrom='home';
 function openFazl(from){fzFrom=from||'home';fzCur=-1;show('fazl');if(FZ)return drawFazl();
-  fetch('fazl.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{FZ=d;drawFazl()}).catch(()=>{$('#fzBody').innerHTML='<p class="mute">Бор нашуд. Интернетро санҷед.</p>'})}
+  Promise.all([fetch('fazl.json',{cache:'no-cache'}).then(r=>r.json()),FAD?fetch('fazl.fa.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null):null]).then(([d,f])=>{
+    if(f)d.secs=d.secs.map(s=>{const g=f[s.id];return g?{...s,title:g.title,sub:g.sub,items:s.items.map((x,i)=>{const y=g.items[i];return y?{...x,...y,sh:y.sh||'',nosh:!!x.sh&&!y.sh}:x})}:s});
+    FZ=d;drawFazl()}).catch(()=>{$('#fzBody').innerHTML='<p class="mute">Бор нашуд. Интернетро санҷед.</p>'})}
 function drawFazl(){const S=FZ.secs;$('#fzTabs').innerHTML='';
-  if(fzCur<0){$('#fzBody').innerHTML='<div class="rows">'+S.map((x,i)=>`<button class="rowi" data-i="${i}"><span class="num">${esc(x.icon||i+1)}</span><span class="tx"><b>${esc(x.title)}</b><span>${esc(x.sub||'')} · ${x.items.length} банд</span></span>${CHEV}</button>`).join('')+'</div>';
+  if(fzCur<0){$('#fzBody').innerHTML='<div class="rows">'+S.map((x,i)=>`<button class="rowi" data-i="${i}"><span class="num">${esc(x.icon||i+1)}</span><span class="tx"><b>${esc(x.title)}</b><span>${esc(x.sub||'')} · ${trFa(x.items.length+' банд')}</span></span>${CHEV}</button>`).join('')+'</div>';
     $$('#fzBody [data-i]').forEach(b=>b.onclick=()=>{fzCur=+b.dataset.i;drawFazl();scrollTo(0,0)});return}
   const c=S[fzCur];
-  $('#fzBody').innerHTML=`<div class="fzsec"><span class="fzi">${esc(c.icon||'◇')}</span><div><b>${esc(c.title)}</b><span>${esc(c.sub||'')}</span></div></div><div class="fzlist">`+c.items.map(x=>`<div class="page fzit"><h3>${esc(x.t)}</h3>${x.ar?`<div class="ar">${nl(x.ar)}</div>`:''}<div class="tgt">${rich(x.tg)}</div><div class="src"><b>Манбаъ:</b> ${esc(x.src)}</div>${x.sh?`<div class="fzsh"><div class="fzshh">Шарҳ</div>${rich(x.sh)}</div>`:''}</div>`).join('')+`</div>`+(fzCur<S.length-1?`<div class="pn"><span></span><button class="btn gold sm" id="fzNext">${esc(S[fzCur+1].title)} →</button></div>`:'');
+  $('#fzBody').innerHTML=`<div class="fzsec"><span class="fzi">${esc(c.icon||'◇')}</span><div><b>${esc(c.title)}</b><span>${esc(c.sub||'')}</span></div></div><div class="fzlist">`+c.items.map(x=>`<div class="page fzit"><h3>${esc(x.t)}</h3>${x.ar?`<div class="ar">${nl(x.ar)}</div>`:''}<div class="tgt">${rich(x.tg)}</div><div class="src"><b>Манбаъ:</b> ${esc(x.src)}</div>${x.sh?`<div class="fzsh"><div class="fzshh">Шарҳ</div>${rich(x.sh)}</div>`:x.nosh?NOSH:''}</div>`).join('')+`</div>`+(fzCur<S.length-1?`<div class="pn"><span></span><button class="btn gold sm" id="fzNext">${esc(S[fzCur+1].title)} →</button></div>`:'');
   const n=$('#fzNext');if(n)n.onclick=()=>{fzCur++;drawFazl();scrollTo(0,0)};dzMark($('#fzBody'))}
 $('#fzHome').onclick=()=>openFazl('home');$('#fzMe').onclick=()=>openFazl('me');
 $('#fzBack').onclick=()=>{if(fzCur>=0){fzCur=-1;drawFazl();scrollTo(0,0)}else go(fzFrom)};
@@ -654,7 +664,7 @@ function drawDars(){const L=DS.lessons;
   $('#dsList').innerHTML=`<div class="dshero"><div class="b">${esc(DS.book)}</div>${DS.sub?`<div class="t">${esc(DS.sub)}</div>`:''}<div class="s">${esc(DS.sheikh)}</div>${DS.hon?`<div class="hn">${esc(DS.hon)}</div>`:''}${DS.note?`<div class="c" style="margin-top:6px;color:var(--mute);font-size:13px">${esc(DS.note)}</div>`:''}</div><div class="rows">`+L.map((x,i)=>`<button class="rowi" data-ds="${i}"><span class="num">${x.num||(i?i:'М')}</span><span class="tx"><b>${esc(x.n)}</b><span>${esc(x.title)}</span></span>${CHEV}</button>`).join('')+'</div>';
   $$('[data-ds]').forEach(b=>b.onclick=()=>openLesson(+b.dataset.ds))}
 function openLesson(i){dsCur=i;const x=DS.lessons[i];$('#ds1T').textContent=x.n;show('dars1');const key=DSK+':'+x.id+(LANG==='fa'&&x.fa?':fa':''),hasT=i||DS.lessons[0].num;
-  const put=h=>{$('#ds1Body').innerHTML=`<article class="lsn"><div class="lhead"><div class="n">${esc(x.n)}${hasT?': '+esc(x.title):''}</div><div class="a">${esc(x.ar)}</div><div class="c">${esc(DS.sheikh)}${DS.hon?`<div class="hn">${esc(DS.hon)}</div>`:''}</div></div>${h}</article><div class="pn">${i>0?`<button class="btn ghost sm" id="dsPrev">← ${esc(DS.lessons[i-1].n)}</button>`:'<span></span>'}${i<DS.lessons.length-1?`<button class="btn gold sm" id="dsNext">${esc(DS.lessons[i+1].n)} →</button>`:''}</div>`;
+  const put=h=>{if(LANG==='fa'&&!x.fa)h='<div class="nofa">ترجمهٔ دری این درس هنوز آماده نشده است؛ فعلاً متن تاجیکی آن نمایش داده می‌شود.</div>'+h;$('#ds1Body').innerHTML=`<article class="lsn"><div class="lhead"><div class="n">${esc(x.n)}${hasT?': '+esc(x.title):''}</div><div class="a">${esc(x.ar)}</div><div class="c">${esc(DS.sheikh)}${DS.hon?`<div class="hn">${esc(DS.hon)}</div>`:''}</div></div>${h}</article><div class="pn">${i>0?`<button class="btn ghost sm" id="dsPrev">← ${esc(DS.lessons[i-1].n)}</button>`:'<span></span>'}${i<DS.lessons.length-1?`<button class="btn gold sm" id="dsNext">${esc(DS.lessons[i+1].n)} →</button>`:''}</div>`;
     dzMark($('#ds1Body'));dwSync($('#ds1Body'));const p=$('#dsPrev'),n=$('#dsNext');if(p)p.onclick=()=>openLesson(i-1);if(n)n.onclick=()=>openLesson(i+1);scrollTo(0,0)};
   if(DSC[key])return put(DSC[key]);$('#ds1Body').innerHTML='<p class="mute">Бор шуда истодааст…</p>';
   fetch(DSB[DSK]+'/'+x.id+(LANG==='fa'&&x.fa?'.fa':'')+'.html',{cache:'no-cache'}).then(r=>r.text()).then(h=>{DSC[key]=h;put(h)}).catch(()=>{$('#ds1Body').innerHTML='<p class="mute">Бор нашуд.</p>'})}
@@ -692,7 +702,7 @@ function renderMe(){$('#stLearn').textContent=learned.size;$('#stFav').textConte
   $('#favRows').innerHTML=F.length?F.map(x=>`<button class="rowi" data-id="${esc(x.id)}"><span class="num" style="color:var(--gold)">♥</span><span class="tx"><b>${esc(x.title)}</b><span>${esc(catName(x.cat))}</span></span>${CHEV}</button>`).join(''):'<p class="mute">Ҳоло нест. Дар саҳифаи дуо ♥-ро пахш кунед.</p>';
   $$('#favRows .rowi').forEach(b=>b.onclick=()=>openDua(b.dataset.id,{from:'me',list:F.map(x=>x.id)}));
   $('#sFont').value=S.fs;$('#sFontV').textContent=S.fs+'px';$('#sTr').checked=S.tr;$('#sTg').checked=S.tg;$('#sTheme').value=S.theme||''}
-$$('[data-info]').forEach(b=>b.onclick=()=>{const[t,x]=INFO[b.dataset.info];openSheet(`<h2 style="margin-top:0">${esc(t)}</h2><div style="white-space:pre-line;line-height:1.8">${esc(x)}</div>`)});
+$$('[data-info]').forEach(b=>b.onclick=()=>{const[t,x]=(window.INFO_FA||INFO)[b.dataset.info];openSheet(`<h2 style="margin-top:0">${esc(t)}</h2><div style="white-space:pre-line;line-height:1.8">${esc(x)}</div>`)});
 $('#sFont').oninput=e=>{S.fs=+e.target.value;$('#sFontV').textContent=S.fs+'px';store('dq_set',S);applySet()};
 $('#sTr').onchange=e=>{S.tr=e.target.checked;store('dq_set',S)};$('#sTg').onchange=e=>{S.tg=e.target.checked;store('dq_set',S)};
 $('#sTheme').onchange=e=>{S.theme=e.target.value;store('dq_set',S);applySet()};
@@ -752,7 +762,8 @@ async function uploadAudio(blob,id,ext){toast('Аудио бор мешавад�
   const r=await gh('/contents/'+path,{method:'PUT',body:JSON.stringify({message:'Аудио: '+id,content:await fileB64(blob),branch:'main'})});
   if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.message||r.status)}return 'audio/'+name}
 
-function renderAdmin(){show('admin');
+const load0=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+function renderAdmin(){if(LANG==='fa'){location.hash='#admin';location.reload();return}show('admin');
   if(!TOK){$('#admLogin').classList.remove('hide');$('#admMain').classList.add('hide');return}
   $('#admLogin').classList.add('hide');$('#admMain').classList.remove('hide');drawAdmin()}
 function drawAdmin(){
@@ -855,7 +866,7 @@ $('#admNew').onclick=()=>openEditor(null,true);
 $('#tokSave').onclick=async()=>{TOK=$('#tok').value.trim();$('#tokMsg').textContent='Санҷиш…';
   try{const r=await gh('');const j=await r.json();if(r.ok&&j.permissions&&j.permissions.push){store('dq_tok',TOK);$('#tok').value='';$('#tokMsg').textContent='';renderAdmin()}else{$('#tokMsg').textContent='Калид нодуруст аст ё иҷозати «Contents: Read and write» надорад.';TOK=''}}
   catch(e){$('#tokMsg').textContent='Пайваст нашуд.';TOK=''}};
-$('#admExit').onclick=e=>{if(e.shiftKey){store('dq_tok','');TOK=''}history.replaceState(null,'',location.pathname);go('home')};
+$('#admExit').onclick=e=>{if(e.shiftKey){store('dq_tok','');TOK=''}history.replaceState(null,'',location.pathname);if(load0('dq_lang')==='fa')location.reload();else go('home')};
 
 /* ---------- start ---------- */
 if(location.hash==='#admin')go('admin');else go('home');
