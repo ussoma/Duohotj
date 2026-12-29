@@ -1,5 +1,5 @@
 import re,sys
-# Сохтани дарси Мадхал: python3 tools/madkhal_mk.py tools/madkhal_src/md11.txt (ҳар сатр: навъ ¦ дарӣ ¦ тоҷикӣ)
+# Сохтани дарси Мадхал: python3 tools/madkhal_mk.py tools/madkhal_src/md15.txt (ҳар сатр: навъ ¦ дарӣ ¦ тоҷикӣ)
 import os
 D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../duoho/madkhal/')
 P=lambda s:re.sub(r'\d',lambda m:'۰۱۲۳۴۵۶۷۸۹'[int(m[0])],s)
