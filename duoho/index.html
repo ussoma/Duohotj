@@ -354,6 +354,7 @@ mark{background:#ffd84d;color:#1a1300;border-radius:4px;padding:0 2px}.snp{displ
       <label>Забон <select id="sLang" style="width:auto" onchange="setLang(this.value)"><option value="tg">Тоҷикӣ</option><option value="fa">دری</option></select></label>
       <label>Мавзӯъ <select id="sTheme" style="width:auto"><option value="">Мисли телефон</option><option value="light">Равшан</option><option value="dark">Торик</option></select></label>
     </div>
+    <p class="mute" style="font-size:13px;margin-top:14px">Шумори боздидҳо бе ном ҳисоб мешавад.</p>
   </div>
 </section>
 
@@ -388,6 +389,7 @@ mark{background:#ffd84d;color:#1a1300;border-radius:4px;padding:0 2px}.snp{displ
 <section id="v-admin" class="view hide adm">
   <div class="bar"><h1>Идоракунӣ</h1><button class="btn ghost sm" id="admExit">Баромадан</button></div>
   <div class="wrap">
+    <a class="btn" href="https://duohotj-stats.ussoma.workers.dev/" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-bottom:14px">👥 Корбарон (омор)</a>
     <div id="admLogin" class="login">
       <h2 style="margin:0 0 6px;font-size:20px">Вуруд барои соҳиб</h2>
       <p class="mute" style="margin-top:0">Танҳо бо калиди GitHub-и шумо дуо сабт мешавад. Калид фақат дар ҳамин телефон нигоҳ дошта мешавад.</p>
@@ -481,7 +483,12 @@ applySet();
 
 /* ---------- navigation (with back stack) ---------- */
 let stack=[];
-function show(v){$$('.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));const tab=['dua','admin','edit'].includes(v)?null:v;
+/* омор: танҳо рақами тасодуфии дастгоҳ ва номи саҳифа; ном, IP ва матн сабт намешавад */
+const STATS='https://duohotj-stats.ussoma.workers.dev';let stLast='';
+function hit(p){try{if(location.hostname!=='ussoma.github.io'||p===stLast||!navigator.onLine)return;stLast=p;
+  let id=localStorage.dq_uid;if(!/^[a-z0-9]{16,32}$/.test(id||'')){id=[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');localStorage.dq_uid=id}
+  fetch(STATS+'/hit',{method:'POST',keepalive:true,credentials:'omit',body:JSON.stringify({id,p,l:localStorage.dq_lang==='fa'?'fa':'tg',a:matchMedia('(display-mode: standalone)').matches||navigator.standalone===true})}).catch(()=>{})}catch{}}
+function show(v){if(!['dua','dars1','admin','edit','dars'].includes(v))hit(v);$$('.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));const tab=['dua','admin','edit'].includes(v)?null:v;
   if(tab){const tv=({dars:'lib',dars1:'lib'})[v]||v;$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===tv))}closeSheet();scrollTo(0,0)}
 function go(v,keep){if(!keep)stack=[];
   if(v==='home')renderHome();if(v==='adhkar')renderAdk();if(v==='duas'){renderDuas()}if(v==='tasbih')renderTb();if(v==='lib')renderLib();if(v==='me')renderMe();if(v==='admin')return renderAdmin();
@@ -566,7 +573,7 @@ function printList(L,t){$('#printArea').innerHTML=`<h1>${esc(t)}</h1>`+L.map(d=>
 /* ---------- dua reader (Arabic shown only here) ---------- */
 let ctx=null,curDua=null,memo=false;
 function openDua(id,c){curDua=byId(id);if(!curDua)return;ctx=c||{from:'duas'};memo=false;drawDua();show('dua')}
-function drawDua(){const d=curDua,ev=ctx.adk==='m'||(!ctx.adk&&d.arM&&isEvening());
+function drawDua(){hit('dua:'+curDua.id);const d=curDua,ev=ctx.adk==='m'||(!ctx.adk&&d.arM&&isEvening());
   const ar=ev&&d.arM?d.arM:d.ar,tr=ev&&d.trM?d.trM:d.tr,tg=ev&&d.tgM?d.tgM:d.tg;
   $('#duaTitle').textContent=d.title;
   const arH=memo?ar.split(/(\s+)/).map(w=>/\s/.test(w)?w:`<span class="w">${esc(w)}</span>`).join('').replace(/\n/g,'<br>'):nl(ar);
@@ -663,7 +670,7 @@ function openDars(from,k){if(from)dsFrom=from;if(k)DSK=k;$('#dsH').textContent=(
 function drawDars(){const L=DS.lessons;
   $('#dsList').innerHTML=`<div class="dshero"><div class="b">${esc(DS.book)}</div>${DS.sub?`<div class="t">${esc(DS.sub)}</div>`:''}<div class="s">${esc(DS.sheikh)}</div>${DS.hon?`<div class="hn">${esc(DS.hon)}</div>`:''}${DS.note?`<div class="c" style="margin-top:6px;color:var(--mute);font-size:13px">${esc(DS.note)}</div>`:''}</div><div class="rows">`+L.map((x,i)=>`<button class="rowi" data-ds="${i}"><span class="num">${x.num||(i?i:'М')}</span><span class="tx"><b>${esc(x.n)}</b><span>${esc(x.title)}</span></span>${CHEV}</button>`).join('')+'</div>';
   $$('[data-ds]').forEach(b=>b.onclick=()=>openLesson(+b.dataset.ds))}
-function openLesson(i){dsCur=i;const x=DS.lessons[i];$('#ds1T').textContent=x.n;show('dars1');const key=DSK+':'+x.id+(LANG==='fa'&&x.fa?':fa':''),hasT=i||DS.lessons[0].num;
+function openLesson(i){dsCur=i;const x=DS.lessons[i];hit('l:'+DSK+'/'+x.id);$('#ds1T').textContent=x.n;show('dars1');const key=DSK+':'+x.id+(LANG==='fa'&&x.fa?':fa':''),hasT=i||DS.lessons[0].num;
   const put=h=>{if(LANG==='fa'&&!x.fa)h='<div class="nofa">ترجمهٔ دری این درس هنوز آماده نشده است؛ فعلاً متن تاجیکی آن نمایش داده می‌شود.</div>'+h;$('#ds1Body').innerHTML=`<article class="lsn"><div class="lhead"><div class="n">${esc(x.n)}${hasT?': '+esc(x.title):''}</div><div class="a">${esc(x.ar)}</div><div class="c">${esc(DS.sheikh)}${DS.hon?`<div class="hn">${esc(DS.hon)}</div>`:''}</div></div>${h}</article><div class="pn">${i>0?`<button class="btn ghost sm" id="dsPrev">← ${esc(DS.lessons[i-1].n)}</button>`:'<span></span>'}${i<DS.lessons.length-1?`<button class="btn gold sm" id="dsNext">${esc(DS.lessons[i+1].n)} →</button>`:''}</div>`;
     dzMark($('#ds1Body'));dwSync($('#ds1Body'));const p=$('#dsPrev'),n=$('#dsNext');if(p)p.onclick=()=>openLesson(i-1);if(n)n.onclick=()=>openLesson(i+1);scrollTo(0,0)};
   if(DSC[key])return put(DSC[key]);$('#ds1Body').innerHTML='<p class="mute">Бор шуда истодааст…</p>';
