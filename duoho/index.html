@@ -16,13 +16,13 @@
    IDEA   Registan tilework: lapis panels, gold borders, girih circle lattice
    PICTURE a lapis hero panel with the Quranic word «اُدْعُونِي» in gold Kufi over a star lattice
    COLOUR lapis #1c2e6e / night #0c1430 / gold #e2bc63 / turquoise #6fd3d6
-   TYPE   Fira Sans for Tajik, Reem Kufi for display Arabic, Amiri for dua text; LAYOUT titles first, text after a tap */
+   TYPE   Fira Sans for Tajik, Reem Kufi for display Arabic, Noto Naskh Arabic for dua text; LAYOUT titles first, text after a tap */
 :root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0c1430);--card:light-dark(#ffffff,#141f47);--soft:light-dark(#eaeef8,#1b2858);--ink:light-dark(#16203a,#e8edf8);--mute:light-dark(#5a6687,#9ba7c7);--pri:light-dark(#1c2e6e,#6fd3d6);--deep:#1c2e6e;--lapis:#1c2e6e;--gold:light-dark(#b0832a,#e2bc63);--line:light-dark(#dde3ef,#25336a);--ok:light-dark(#1d7a46,#5fd18f);--sh:0 8px 22px rgba(12,20,48,.10)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Serif",Georgia,serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 button,input,select,textarea{font:inherit;color:inherit}
-.ar{font-family:Amiri,"Noto Naskh Arabic",serif;direction:rtl;text-align:right;line-height:2.05;font-size:var(--arfs,28px)}
+.ar{font-family:"Noto Naskh Arabic",Amiri,serif;direction:rtl;text-align:right;line-height:2.05;font-size:var(--arfs,28px)}
 .wrap{max-width:720px;margin:0 auto;padding:0 max(4vw,16px)}
 .hide{display:none!important}.mute{color:var(--mute);font-size:14px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -271,7 +271,7 @@ mark{background:#ffd84d;color:#1a1300;border-radius:4px;padding:0 2px}.snp{displ
 .lsn .ar{font-family:"Noto Naskh Arabic",serif!important;direction:rtl;text-align:right;font-size:calc(var(--arfs,28px) * .8)!important;line-height:1.95;color:var(--pri);margin:6px 0 4px}
 .lsn .ia{font-family:"Noto Naskh Arabic",serif;direction:rtl;unicode-bidi:isolate;color:var(--pri);font-size:1.12em}
 .lsn .hon{font-family:"Noto Naskh Arabic",serif;color:var(--ok);font-size:.95em}
-.lsn .qb{font-family:Amiri,serif}
+.lsn .qb{font-family:"Noto Naskh Arabic",Amiri,serif}
 .lsn .tr{font-style:italic;margin:0 0 10px}
 .lsn .ref{font-style:normal;font-size:13px;color:var(--mute)}
 .lsn .matn{background:color-mix(in srgb,var(--ok) 9%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);border-radius:14px;padding:10px 12px 4px;margin:12px 0}
