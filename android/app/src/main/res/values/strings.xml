@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Дуоҳои саҳеҳ</string>
+    <string name="channel">Садои дарсҳо</string>
+    <string name="play">Хондан</string>
+    <string name="pause">Ист</string>
+    <string name="back15">15 сония ба ақиб</string>
+    <string name="fwd15">15 сония ба пеш</string>
+    <string name="exit">Барои баромадан боз як бор пахш кунед</string>
+    <string name="oldview">Барои кори дуруст «Android System WebView» ё Chrome-ро дар Play Market навсозӣ кунед.</string>
+    <string name="update">Навсозӣ</string>
+    <string name="later">Баъд</string>
+    <string name="noapp">Барои кушодан барнома ёфт нашуд</string>
+</resources>

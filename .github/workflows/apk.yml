@@ -1,0 +1,68 @@
+# Сохтан ва санҷиши барномаи Android. Танҳо вақте кор мекунад, ки дар android/ чизе иваз шавад ё дастӣ оғоз карда шавад.
+name: apk
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/apk.yml']
+permissions: { contents: write }
+concurrency: { group: apk, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "android\nduoho/*.*\nduoho/dars/*.*\nduoho/dawa/*.*\nduoho/fiqh/*.*\nduoho/madkhal/*.*\n!*.m4a\n!*.mp3", sparse-checkout-cone-mode: false, filter: 'blob:none' }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - run: cd android && gradle --no-daemon assembleDebug assembleRelease lintRelease
+      - run: |
+          mkdir out; cp android/app/build/outputs/apk/debug/*.apk out/debug.apk; cp android/app/build/outputs/apk/release/*.apk out/release-unsigned.apk
+          cp android/app/build/reports/lint-results-release.txt out/ || true
+          cp "$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/lib/apksigner.jar" out/
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: out }
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { api: [26, 30, 35] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: android, filter: 'blob:none' }
+      - uses: actions/download-artifact@v4
+        with: { name: apk, path: out }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm; pip install websocket-client
+      - uses: reactivecircus/android-emulator-runner@v2
+        continue-on-error: true
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: ${{ matrix.api == 26 && 'x86' || 'x86_64' }}
+          profile: pixel_4
+          disable-animations: true
+          script: |
+            adb install -r out/debug.apk
+            timeout 900 python3 android/test_app.py shots/${{ matrix.api }} ${{ matrix.api }} || true
+            adb logcat -d -b crash > shots/${{ matrix.api }}/crash.txt || true
+            adb exec-out screencap -p > shots/${{ matrix.api }}/last.png || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'shots-${{ matrix.api }}', path: shots }
+  publish:
+    needs: [build, test]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: android, filter: 'blob:none' }
+      - uses: actions/download-artifact@v4
+        with: { path: res }
+      - run: |
+          cd res; git init -q; git config user.name bot; git config user.email bot@users.noreply.github.com; git add -A; git commit -qm "apk ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/apk-build

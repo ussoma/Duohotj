@@ -148,9 +148,10 @@ h2.sec{font-size:17px;font-weight:800;margin:22px 0 4px}
 .gcat b{font-weight:700;line-height:1.3;font-size:15px}.gcat span{font-size:12.5px;color:var(--mute)}
 </style>
 <section id="v-home" class="view">
-  <header class="top"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="st" d="M4 38V19C4 9 11 3 20 1c9 2 16 8 16 18v19z"/><text x="20" y="29" text-anchor="middle">د</text></svg></span><div style="flex:1"><b>Дуоҳои саҳеҳ</b><span id="greet"></span></div><button class="langbtn" id="langBtn" onclick="setLang(LANG==='fa'?'tg':'fa')"></button><button class="srchbtn" id="srchBtn" aria-label="Ҷустуҷӯ"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></header>
+  <header class="top"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="st" d="M4 38V19C4 9 11 3 20 1c9 2 16 8 16 18v19z"/><text x="20" y="29" text-anchor="middle">د</text></svg></span><div style="flex:1"><b>Дуоҳои саҳеҳ</b><span id="greet"></span></div><button class="srchbtn updbtn" id="updBtn" aria-label="Навсозӣ"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4L3 9.7"/><path d="M3 4.5v5.2h5.2"/><path d="M4 13a8 8 0 0 0 14.3 4l2.7-2.7"/><path d="M21 19.5v-5.2h-5.2"/></svg></button><button class="langbtn" id="langBtn" onclick="setLang(LANG==='fa'?'tg':'fa')"></button><button class="srchbtn" id="srchBtn" aria-label="Ҷустуҷӯ"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></header>
   <div class="wrap">
   <div class="hero"><svg class="girih" aria-hidden="true"><defs><pattern id="gr" width="64" height="64" patternUnits="userSpaceOnUse"><g fill="none" stroke="currentColor" stroke-width="1"><circle cx="32" cy="32" r="22"/><circle cx="0" cy="0" r="22"/><circle cx="64" cy="0" r="22"/><circle cx="0" cy="64" r="22"/><circle cx="64" cy="64" r="22"/><circle cx="32" cy="32" r="8"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#gr)"/></svg><p class="hero-ar" lang="ar">اُدْعُونِي</p><h2 class="hero-t">Маро бихонед.</h2><p class="hero-s">«Маро бихонед, то шуморо иҷобат кунам» (Ғофир 40:60). Дуоҳо ва азкори саҳеҳ аз Қуръон ва суннат.</p></div>
+  <div class="updbar hide" id="updBar"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4L3 9.7"/><path d="M3 4.5v5.2h5.2"/><path d="M4 13a8 8 0 0 0 14.3 4l2.7-2.7"/><path d="M21 19.5v-5.2h-5.2"/></svg><span>Маълумоти нав илова шуд</span><button class="btn gold sm" id="updGo">Навсозӣ</button></div>
   <button class="today" id="today"></button>
   <button class="srchbox" id="srchBox"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Ҷустуҷӯи дуо: хоб, сафар, ғам, қарз…</span></button>
   <div class="tiles">
@@ -337,6 +338,8 @@ mark{background:#ffd84d;color:#1a1300;border-radius:4px;padding:0 2px}.snp{displ
   <div class="wrap">
     <div class="stats"><div class="stat"><b id="stLearn">0</b><span>ёд гирифтам</span></div><div class="stat"><b id="stFav">0</b><span>дӯстдошта</span></div><div class="stat"><b id="stAll">0</b><span>ҳамаи дуоҳо</span></div></div>
     <h2 class="sec">Дӯстдоштаҳо</h2><div class="rows" id="favRows"></div>
+    <h2 class="sec">Навсозӣ</h2>
+    <button class="updme" id="updMe"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4L3 9.7"/><path d="M3 4.5v5.2h5.2"/><path d="M4 13a8 8 0 0 0 14.3 4l2.7-2.7"/><path d="M21 19.5v-5.2h-5.2"/></svg><span class="tx"><b>Навсозӣ</b><span id="updSub">Маълумоти навро гиред</span></span><i id="updP"></i></button>
     <h2 class="sec">Маълумот</h2>
     <div class="rows">
       <button class="rowi" id="fzMe"><span class="num" style="color:var(--gold)">◇</span><span class="tx"><b>Фазилати зикр ва дуо</b><span>Оятҳо, ҳадисҳо ва шарҳи онҳо</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
@@ -355,6 +358,7 @@ mark{background:#ffd84d;color:#1a1300;border-radius:4px;padding:0 2px}.snp{displ
       <label>Мавзӯъ <select id="sTheme" style="width:auto"><option value="">Мисли телефон</option><option value="light">Равшан</option><option value="dark">Торик</option></select></label>
     </div>
     <p class="mute" style="font-size:13px;margin-top:14px">Шумори боздидҳо бе ном ҳисоб мешавад.</p>
+    <p class="mute hide" id="appVer" style="font-size:13px;margin-top:4px"></p>
   </div>
 </section>
 
@@ -426,6 +430,25 @@ nav.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-in
 @media print{nav.tabs,.view,.sheet,.shade,.toast{display:none!important}#printArea{display:block!important}body{background:#fff;color:#000;padding:0}}
 #printArea{display:none;color:#000}#printArea h1{font-size:22px;text-align:center}#printArea .pd{break-inside:avoid;border-bottom:1px solid #ccc;padding:10px 0}#printArea .ar{font-size:22px}
 </style>
+<style>
+/* навсозӣ */
+.updbtn{position:relative}.updbtn svg,.updbar svg,.updme svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.updbtn.new::after{content:"";position:absolute;top:7px;inset-inline-end:7px;width:10px;height:10px;border-radius:50%;background:#e0483e;border:2px solid var(--bg)}
+.upd-on .updbtn svg,.upd-on .updme svg{animation:updspin 1.1s linear infinite}@keyframes updspin{to{transform:rotate(360deg)}}
+.updbar{display:flex;align-items:center;gap:10px;margin:12px 0;padding:10px 14px;border:1px solid var(--gold);border-radius:16px;background:var(--card);font-weight:600;font-size:15px}.updbar span{flex:1}.updbar svg{width:22px;height:22px;color:var(--gold);flex:none}
+.updme{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:12px 18px;border:0;border-radius:18px;background:var(--lapis);color:#fff;text-align:start;cursor:pointer}
+.updme svg{width:28px;height:28px;color:#e2bc63;flex:none}.updme .tx{display:grid;gap:2px}.updme b{font-size:17px}.updme .tx span{font-size:14px;color:#d5dcf2}
+.updme i{position:absolute;left:0;bottom:0;height:4px;width:0;background:#e2bc63;transition:width .3s}
+.in-app .toast{max-width:88vw}
+@media (max-width:420px){.top{gap:8px}.top #greet{font-size:13px}.top .logo{flex:none}}
+/* WebView-ҳои кӯҳна */
+@supports not (color:light-dark(#000,#fff)){
+:root{--bg:#f4f6fb;--card:#fff;--soft:#eaeef8;--ink:#16203a;--mute:#5a6687;--pri:#1c2e6e;--gold:#b0832a;--line:#dde3ef;--ok:#1d7a46;--arc:#9a6a12;--arb:#1a1f33}
+:root[data-theme=dark]{--bg:#0c1430;--card:#141f47;--soft:#1b2858;--ink:#e8edf8;--mute:#9ba7c7;--pri:#6fd3d6;--gold:#e2bc63;--line:#25336a;--ok:#5fd18f;--arc:#ecc66a;--arb:#f7f3ea}
+}
+@supports not (color:light-dark(#000,#fff)){@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1430;--card:#141f47;--soft:#1b2858;--ink:#e8edf8;--mute:#9ba7c7;--pri:#6fd3d6;--gold:#e2bc63;--line:#25336a;--ok:#5fd18f;--arc:#ecc66a;--arb:#f7f3ea}}}
+@supports not (color:color-mix(in srgb,#000,#fff)){.top,.bar,nav.tabs,.acts,.ed .save{background:var(--card)!important}.tab.on,.qv,.hd,.lsn .qb,.lsn .matn,.lsn .aud,.grade{background:var(--soft)}}
+</style>
 <div class="shade hide" id="shade"></div>
 <div class="sheet hide" id="sheet" role="dialog"><div style="display:flex;justify-content:flex-end"><button class="back" id="shClose" aria-label="Пӯшидан"><svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="shBody"></div></div>
 <div id="printArea"></div>
@@ -487,7 +510,7 @@ let stack=[];
 const STATS='https://duohotj-stats.ussoma.workers.dev';let stLast='';
 function hit(p){try{if(location.hostname!=='ussoma.github.io'||p===stLast||!navigator.onLine)return;stLast=p;
   let id=localStorage.dq_uid;if(!/^[a-z0-9]{16,32}$/.test(id||'')){id=[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');localStorage.dq_uid=id}
-  fetch(STATS+'/hit',{method:'POST',keepalive:true,credentials:'omit',body:JSON.stringify({id,p,l:localStorage.dq_lang==='fa'?'fa':'tg',a:matchMedia('(display-mode: standalone)').matches||navigator.standalone===true})}).catch(()=>{})}catch{}}
+  fetch(STATS+'/hit',{method:'POST',keepalive:true,credentials:'omit',body:JSON.stringify({id,p,l:localStorage.dq_lang==='fa'?'fa':'tg',a:matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||!!window.DuohoApp})}).catch(()=>{})}catch{}}
 function show(v){if(!['dua','dars1','admin','edit','dars'].includes(v))hit(v);$$('.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));const tab=['dua','admin','edit'].includes(v)?null:v;
   if(tab){const tv=({dars:'lib',dars1:'lib'})[v]||v;$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===tv))}closeSheet();scrollTo(0,0)}
 function go(v,keep){if(!keep)stack=[];
@@ -879,8 +902,9 @@ $('#admExit').onclick=e=>{if(e.shiftKey){store('dq_tok','');TOK=''}history.repla
 if(location.hash==='#admin')go('admin');else go('home');
 fetchDB().then(ok=>{if(!ok)return;const v=$$('.view').find(s=>!s.classList.contains('hide'))?.id.slice(2);
   if(v==='home')renderHome();else if(v==='duas')renderDuas();else if(v==='adhkar')renderAdk();else if(v==='admin')drawAdmin();else if(v==='me')renderMe()});
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
+<script src="app.js"></script>
 </body>
 </html>

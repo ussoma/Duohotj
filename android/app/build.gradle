@@ -1,0 +1,28 @@
+plugins { id "com.android.application" }
+android {
+    namespace "io.github.ussoma.duoho"
+    compileSdk 35
+    defaultConfig {
+        applicationId "io.github.ussoma.duoho"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+    }
+    buildFeatures { buildConfig true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    buildTypes {
+        release { minifyEnabled true; shrinkResources false; proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard.pro" }
+    }
+    sourceSets { main { assets.srcDirs = ["$buildDir/site"] } }
+    lint { abortOnError true; checkReleaseBuilds true; disable "IconLauncherShape", "GradleDependency", "OldTargetApi", "ExpiredTargetSdkVersion", "SetJavaScriptEnabled" }
+}
+/* матнҳои сайт (бе садо) дар дохили барнома: бори аввал бе интернет ҳам кушода мешавад */
+tasks.register("siteAssets", Sync) {
+    from("$rootDir/../duoho") {
+        include "**/*.html", "**/*.json", "*.js", "icon.png", "icon-192.png", "apple-touch-icon.png"
+        exclude "sw.js", "app.json", "suggestions.json", "app/**", "namuna/**"
+    }
+    into "$buildDir/site/duoho"
+}
+preBuild.dependsOn "siteAssets"
