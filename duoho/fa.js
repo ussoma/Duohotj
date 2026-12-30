@@ -1,6 +1,6 @@
 /* Тарҷумаи номҳо ва менюҳо ба форсии дарӣ. Матни арабӣ тағйир намеёбад. */
 (function(){
-const LANG=location.hash==='#admin'?'tg':(()=>{try{return localStorage.getItem('dq_lang')||'tg'}catch(e){return 'tg'}})();
+const LANG=location.hash==='#admin'?'tg':(()=>{try{return localStorage.getItem('dq_lang')||'fa'}catch(e){return 'fa'}})();
 window.LANG=LANG;
 window.setLang=l=>{try{localStorage.setItem('dq_lang',l)}catch(e){}location.reload()};
 window.trFa=t=>t;

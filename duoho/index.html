@@ -82,7 +82,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .ed .card2 h3,.blk{color:var(--gold)}
 .bar{border-bottom:1px solid var(--line)}
 </style>
-<script src="fa.js?v=24"></script>
+<script src="fa.js?v=25"></script>
 <style>
 html.fa body{font-family:Vazirmatn,"Noto Naskh Arabic",system-ui,sans-serif}
 html.fa .tgt,html.fa .trl,html.fa .lsn p,html.fa .fadl,html.fa .src,html.fa .fzsh{unicode-bidi:plaintext;text-align:start}
@@ -354,7 +354,7 @@ mark{background:#ffd84d;color:#1a1300;border-radius:4px;padding:0 2px}.snp{displ
       <div><label for="sFont">Андозаи ҳарфи арабӣ <span id="sFontV" class="mute"></span></label><input type="range" id="sFont" min="20" max="44" style="width:100%;accent-color:var(--pri)"></div>
       <label class="cyr">Талаффуз (кириллӣ) <input type="checkbox" id="sTr"></label>
       <label>Тарҷумаи тоҷикӣ <input type="checkbox" id="sTg"></label>
-      <label>Забон <select id="sLang" style="width:auto" onchange="setLang(this.value)"><option value="tg">Тоҷикӣ</option><option value="fa">دری</option></select></label>
+      <label>Забон <select id="sLang" style="width:auto" onchange="setLang(this.value)"><option value="fa">دری</option><option value="tg">Тоҷикӣ</option></select></label>
       <label>Мавзӯъ <select id="sTheme" style="width:auto"><option value="">Мисли телефон</option><option value="light">Равшан</option><option value="dark">Торик</option></select></label>
     </div>
     <p class="mute" style="font-size:13px;margin-top:14px">Шумори боздидҳо бе ном ҳисоб мешавад.</p>
@@ -510,7 +510,7 @@ let stack=[];
 const STATS='https://duohotj-stats.ussoma.workers.dev';let stLast='';
 function hit(p){try{if(location.hostname!=='ussoma.github.io'||p===stLast||!navigator.onLine)return;stLast=p;
   let id=localStorage.dq_uid;if(!/^[a-z0-9]{16,32}$/.test(id||'')){id=[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');localStorage.dq_uid=id}
-  fetch(STATS+'/hit',{method:'POST',keepalive:true,credentials:'omit',body:JSON.stringify({id,p,l:localStorage.dq_lang==='fa'?'fa':'tg',a:matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||!!window.DuohoApp})}).catch(()=>{})}catch{}}
+  fetch(STATS+'/hit',{method:'POST',keepalive:true,credentials:'omit',body:JSON.stringify({id,p,l:(localStorage.dq_lang||'fa')==='fa'?'fa':'tg',a:matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||!!window.DuohoApp})}).catch(()=>{})}catch{}}
 function show(v){if(!['dua','dars1','admin','edit','dars'].includes(v))hit(v);$$('.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));const tab=['dua','admin','edit'].includes(v)?null:v;
   if(tab){const tv=({dars:'lib',dars1:'lib'})[v]||v;$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===tv))}closeSheet();scrollTo(0,0)}
 function go(v,keep){if(!keep)stack=[];
@@ -896,7 +896,7 @@ $('#admNew').onclick=()=>openEditor(null,true);
 $('#tokSave').onclick=async()=>{TOK=$('#tok').value.trim();$('#tokMsg').textContent='Санҷиш…';
   try{const r=await gh('');const j=await r.json();if(r.ok&&j.permissions&&j.permissions.push){store('dq_tok',TOK);$('#tok').value='';$('#tokMsg').textContent='';renderAdmin()}else{$('#tokMsg').textContent='Калид нодуруст аст ё иҷозати «Contents: Read and write» надорад.';TOK=''}}
   catch(e){$('#tokMsg').textContent='Пайваст нашуд.';TOK=''}};
-$('#admExit').onclick=e=>{if(e.shiftKey){store('dq_tok','');TOK=''}history.replaceState(null,'',location.pathname);if(load0('dq_lang')==='fa')location.reload();else go('home')};
+$('#admExit').onclick=e=>{if(e.shiftKey){store('dq_tok','');TOK=''}history.replaceState(null,'',location.pathname);if((load0('dq_lang')||'fa')==='fa')location.reload();else go('home')};
 
 /* ---------- start ---------- */
 if(location.hash==='#admin')go('admin');else go('home');
