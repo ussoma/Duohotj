@@ -6,6 +6,7 @@ import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
@@ -242,6 +243,10 @@ public class MainActivity extends Activity {
         int major;
         try { major = Integer.parseInt(p.versionName.split("\\.")[0]); } catch (NumberFormatException e) { return; }
         if (major >= 85) return;
+        SharedPreferences sp = getSharedPreferences("app", MODE_PRIVATE);
+        long now = System.currentTimeMillis();
+        if (now - sp.getLong("viewAsk", 0) < 3 * 24 * 3600 * 1000L) return;
+        sp.edit().putLong("viewAsk", now).apply();
         String pkg = p.packageName;
         new AlertDialog.Builder(this).setMessage(R.string.oldview)
                 .setPositiveButton(R.string.update, (d, w) -> external("https://play.google.com/store/apps/details?id=" + pkg))

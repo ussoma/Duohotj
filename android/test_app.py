@@ -35,15 +35,33 @@ sh('settings put global window_animation_scale 0');sh('settings put secure immer
 if API>=33:sh(f'pm grant {PKG} android.permission.POST_NOTIFICATIONS')
 say('API',API,'WebView',re.findall(r'versionName=(\S+)',sh('dumpsys package com.google.android.webview')+sh('dumpsys package com.android.webview')+sh('dumpsys package com.android.chrome'))[:3])
 sh('logcat -c')
+if len(sys.argv)>3: # версияи ниҳоӣ (minify): бе CDP, аз рӯи матни экран
+    log=open(OUT+'/log.txt').read().split('\n')+['--- release']
+    def ui():
+        for _ in range(4):
+            if 'dumped' in sh('uiautomator dump /sdcard/u.xml'):return sh('cat /sdcard/u.xml')
+            time.sleep(2)
+        return ''
+    def tap(t):
+        m=re.search(r'(?:text|content-desc)="[^"]*'+re.escape(t)+r'[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',ui())
+        if not m:return False
+        a=list(map(int,m.groups()));sh(f'input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}');time.sleep(3);return True
+    start();time.sleep(25);tap('Баъд');shot('r1-home');ok('home','Навсозӣ' in ui());ok('tab',tap('Ман'));shot('r2-me')
+    for _ in range(6):sh('input swipe 500 1600 500 500 200')
+    time.sleep(2);shot('r3-ver');ok('bridge (версия)','Версияи барнома' in ui())
+    tap('Дарсҳо');tap('Мадхал');tap('Дарси 1');time.sleep(2);shot('r4-lesson');ok('play',tap('play') or tap('Play'));time.sleep(8)
+    ok('service','isForeground=true' in sh(f'dumpsys activity services {PKG}'));sh('input keyevent 3');sh('cmd statusbar expand-settings');time.sleep(4);shot('r5-qs')
+    say('crash:',sh('logcat -d -b crash | grep -A8 duoho | head -20') or 'nest');raise SystemExit
 # 1. бори аввал бе интернет
-net(False);start();time.sleep(8);shot('1-offline-first');p=Page()
+net(False);start();time.sleep(3);shot('0-splash');time.sleep(7);shot('1-offline-first');p=Page()
+if API<=30:sh('input keyevent 4');time.sleep(1)
 say('UA',p.ev('navigator.userAgent'));ok('bundle',p.ev('document.querySelectorAll("#homeCats button").length')>3,p.ev('navigator.onLine'))
 p.ev("openDars('lib','md')");time.sleep(1);p.ev("document.querySelector('[data-ds=\"29\"]').click()");time.sleep(2);ok('bundle lesson',p.ev("(document.querySelector('.lsn')||{innerText:''}).innerText.length")>5000);shot('2-offline-lesson')
 sh('input keyevent 4');time.sleep(1);ok('back',p.ev("document.querySelector('.view:not(.hide)').id")=='v-dars')
 # 2. бо интернет
-kill();net(True);start();p=Page();t=time.time()
-while time.time()-t<150 and not p.ev('localStorage.dq_ver||""'):time.sleep(3)
-ok('auto download',bool(p.ev('localStorage.dq_ver||""')),[p.ev('localStorage.dq_ver'),p.ev('Object.keys(JSON.parse(localStorage.dq_sha||"{}")).length'),round(time.time()-t),'s']);shot('3-online')
+kill();net(True);start();time.sleep(6);p=Page();t=time.time()
+while time.time()-t<150 and not str(p.ev('localStorage.dq_ver||""')).isdigit():time.sleep(3)
+ok('auto download',str(p.ev('localStorage.dq_ver||""')).isdigit(),[p.ev('localStorage.dq_ver'),p.ev('Object.keys(JSON.parse(localStorage.dq_sha||"{}")).length'),round(time.time()-t),'s']);shot('3-online')
 ok('sw',p.ev('!!(navigator.serviceWorker&&navigator.serviceWorker.controller)'))
 p.ev("localStorage.dq_ver=100;location.reload()");time.sleep(9);p=Page();ok('update bar',p.ev("!document.querySelector('#updBar').classList.contains('hide')"));shot('4-update')
 p.ev("go('me')");time.sleep(1);shot('5-me');p.ev("document.querySelector('#updMe').click()");time.sleep(1);
@@ -61,7 +79,7 @@ a=p.ev("document.querySelector('.lsn audio').currentTime");ok('audio',(a or 0)>1
 say(re.findall(r'.*(?:isForeground|foregroundServiceType).*',sh(f'dumpsys activity services {PKG}'))[:3])
 sh('input keyevent 3');time.sleep(12);b=p.ev("document.querySelector('.lsn audio').currentTime");ok('audio in background',b-a>8,b)
 sh('input keyevent 223');time.sleep(20);c=p.ev("document.querySelector('.lsn audio').currentTime");ok('audio screen off',c-b>12,c);sh('input keyevent 224');sh('wm dismiss-keyguard')
-sh('cmd statusbar expand-notifications');time.sleep(3);shot('8-notification');sh('cmd statusbar collapse')
+sh('cmd statusbar expand-settings');time.sleep(3);shot('8-notification');sh('cmd statusbar collapse')
 D='cmd media_session dispatch ' if API>=31 else 'media dispatch '
 sh(D+'pause');time.sleep(3);ok('pause',p.ev("document.querySelector('.lsn audio').paused"));sh(D+'play');time.sleep(4);ok('play from notification',not p.ev("document.querySelector('.lsn audio').paused"))
 p.ev("duohoMedia('seek',600000)");time.sleep(5);ok('seek',p.ev("document.querySelector('.lsn audio').currentTime")>600)
@@ -72,5 +90,5 @@ p.ev("setLang('fa')");time.sleep(6);shot('10-dari');p=Page();p.ev("setLang('tg')
 # 5. бе интернет пас аз захира
 kill();net(False);start();time.sleep(8);p=Page();ok('offline cached',p.ev("fetch('dawa/index.json').then(r=>r.json()).then(async j=>{let n=0;for(const x of j.lessons){const r=await fetch('dawa/'+x.id+'.html').catch(()=>0);if(r&&r.ok&&!r.headers.get('X-Duoho-Bundle'))n++}return n===j.lessons.length})"));shot('11-offline')
 for _ in range(2):sh('input keyevent 4');time.sleep(.8)
-time.sleep(2);ok('exit','io.github.ussoma.duoho' not in sh('dumpsys activity activities | grep -i -m1 resumedactivity'));net(True)
+time.sleep(2);ok('exit','io.github.ussoma.duoho' not in sh('dumpsys activity activities | grep -i resumedactivity | head -1'));net(True)
 l=sh('logcat -d -b crash,main,system | grep -E "FATAL|AndroidRuntime|ANR in|Uncaught|duoho.*Exception" | tail -20');say('logcat:',l or 'pok')
