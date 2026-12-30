@@ -1,0 +1,39 @@
+API 33 WebView ['109.0.5414.123', '109.0.5414.123', '109.0.5414.123']
+UA Mozilla/5.0 (Linux; Android 13; sdk_gphone64_x86_64 Build/TE1A.240213.009; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/109.0.5414.123 Mobile Safari/537.36 DuohoApp/1.0
+OK  bundle False
+OK  bundle lesson 
+OK  back 
+OK  auto download ['164', 304, 10, 's']
+OK  sw 
+OK  update bar 
+OK  update button 
+OK  audio 9.455318
+['    isForeground=true foregroundId=1 foregroundNoti=Notification(channel=audio shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x62 color=0xff1c2e6e category=transport actions=3 vis=PUBLIC)']
+OK  audio in background 22.411888
+OK  audio screen off 42.625239
+OK  pause 
+OK  play from notification 
+OK  seek 
+OK  dark 
+OK  offline cached 
+OK  exit 
+logcat: 12-30 20:34:25.550  6069  6069 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-30 20:34:25.786  6087  6087 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-30 20:34:25.959  6104  6104 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-30 20:34:26.034  6122  6122 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-30 20:34:38.320  6316  6316 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-30 20:34:38.434  6343  6343 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-30 20:35:05.500  6914  6914 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-30 20:35:05.677  6936  6936 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-30 20:35:09.357  6971  6971 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-30 20:35:14.160  7060  7060 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-30 20:35:14.242  7081  7081 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-30 20:35:14.306  7099  7099 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-30 20:35:16.287  7120  7120 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-30 20:35:17.951  7144  7144 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-30 20:35:18.007  7165  7165 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-30 20:35:18.064  7182  7182 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-30 20:35:18.163  7199  7199 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-30 20:35:18.230  7216  7216 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-30 20:35:18.301  7234  7234 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-30 20:35:18.392  7252  7252 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.

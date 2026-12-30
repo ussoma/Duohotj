@@ -1,0 +1,11 @@
+API 33 WebView ['109.0.5414.123', '109.0.5414.123', '109.0.5414.123']
+--- release
+OK  home 
+OK  tab 
+OK  bridge (версия) 
+OK  lib 
+OK  book 
+OK  lesson 
+OK  play 
+OK  service 
+crash: nest

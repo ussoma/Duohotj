@@ -1,0 +1,39 @@
+API 30 WebView ['83.0.4103.106', '83.0.4103.106']
+UA Mozilla/5.0 (Linux; Android 11; sdk_gphone_x86_64 Build/RSR1.240422.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/83.0.4103.106 Mobile Safari/537.36 DuohoApp/1.0
+OK  bundle False
+OK  bundle lesson 
+OK  back 
+OK  auto download ['164', 0, 6, 's']
+OK  sw 
+OK  update bar 
+OK  update button 
+OK  audio 9.951683
+['    isForeground=true foregroundId=1 foregroundNoti=Notification(channel=audio shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x62 color=0xff1c2e6e category=transport actions=3 vis=PUBLIC)']
+OK  audio in background 23.204007
+OK  audio screen off 43.803408
+OK  pause 
+OK  play from notification 
+OK  seek 
+BAD dark 
+OK  offline cached 
+OK  exit 
+logcat: 12-30 20:34:43.784  6820  6820 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 20:34:43.828  6820  6820 I AndroidRuntime: Using default boot image
+12-30 20:34:43.828  6820  6820 I AndroidRuntime: Leaving lock profiling enabled
+12-30 20:34:43.968  6820  6820 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 20:34:44.021  6820  6820 D AndroidRuntime: Shutting down VM
+12-30 20:34:48.494  6835  6835 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 20:34:48.496  6835  6835 I AndroidRuntime: Using default boot image
+12-30 20:34:48.496  6835  6835 I AndroidRuntime: Leaving lock profiling enabled
+12-30 20:34:48.554  6835  6835 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 20:34:48.560  6835  6835 D AndroidRuntime: Shutting down VM
+12-30 20:35:34.025  7060  7060 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 20:35:34.027  7060  7060 I AndroidRuntime: Using default boot image
+12-30 20:35:34.027  7060  7060 I AndroidRuntime: Leaving lock profiling enabled
+12-30 20:35:34.082  7060  7060 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 20:35:34.086  7060  7060 D AndroidRuntime: Shutting down VM
+12-30 20:35:35.358  7074  7074 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 20:35:35.360  7074  7074 I AndroidRuntime: Using default boot image
+12-30 20:35:35.360  7074  7074 I AndroidRuntime: Leaving lock profiling enabled
+12-30 20:35:35.426  7074  7074 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 20:35:35.430  7074  7074 D AndroidRuntime: Shutting down VM
