@@ -9,7 +9,7 @@ const BASE=new URL('./',location.href).href.split('#')[0].split('?')[0];
 const INST=!!APP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const HASC='caches' in window;
 const TREE='https://api.github.com/repos/ussoma/Duohotj/git/trees/main:duoho?recursive=1';
-const DIRS=['dars','dawa','fiqh','madkhal'];
+const DIRS=['dars','dawa','fiqh','madkhal','lahfan'];
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)};
 let busy=false,latest=null;
 
@@ -31,7 +31,7 @@ async function listFiles(){
 /* ҳамон ҳисоби git: «blob ДАРОЗӢ\0…» — то файли нимкора ё кӯҳна «нав» ҳисоб нашавад */
 async function gitSha(buf){const h=new TextEncoder().encode('blob '+buf.byteLength+'\0'),a=new Uint8Array(h.length+buf.byteLength);a.set(h);a.set(new Uint8Array(buf),h.length);
   return[...new Uint8Array(await crypto.subtle.digest('SHA-1',a))].map(b=>b.toString(16).padStart(2,'0')).join('')}
-const lessonsOf=l=>new Set(l.filter(f=>/^(dars|dawa|fiqh|madkhal)\/[^/]+\.html$/.test(f)&&!f.endsWith('.fa.html')));
+const lessonsOf=l=>new Set(l.filter(f=>/^(dars|dawa|fiqh|madkhal|lahfan)\/[^/]+\.html$/.test(f)&&!f.endsWith('.fa.html')));
 
 async function download(onP){
   const files=await listFiles(),c=await caches.open('duoho-data'),had=new Set((await c.keys()).map(r=>r.url)),sha=get('dq_sha',{}),first=!Object.keys(sha).length;
@@ -42,7 +42,7 @@ async function download(onP){
       if(f.h&&await gitSha(buf)===f.h)sha[f.p]=f.h;else delete sha[f.p];return true}catch(e){await new Promise(z=>setTimeout(z,700*(k+1)))}}return false};
   await Promise.all(Array.from({length:6},async()=>{while(Q.length){const f=Q.shift();if(!await one(f))fail++;done++;onP&&onP(done,need.length)}}));
   put('dq_sha',sha);
-  if(files[0]&&files[0].h){const keep=new Set(files.map(f=>BASE+f.p));keep.add(BASE);for(const u of had)if(/\/(dars|dawa|fiqh|madkhal)\//.test(u)&&!keep.has(u))c.delete(u)}
+  if(files[0]&&files[0].h){const keep=new Set(files.map(f=>BASE+f.p));keep.add(BASE);for(const u of had)if(/\/(dars|dawa|fiqh|madkhal|lahfan)\//.test(u)&&!keep.has(u))c.delete(u)}
   fonts();
   const old=new Set(get('dq_les',[])),now=lessonsOf(files.map(f=>f.p));put('dq_les',[...now]);
   return{n:need.length,fail,fresh:first||!old.size?0:[...now].filter(x=>!old.has(x)).length}}

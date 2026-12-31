@@ -172,7 +172,7 @@ h2.sec{font-size:17px;font-weight:800;margin:22px 0 4px}
   <button class="fzcard" id="fzHome"><span class="fzi">◇</span><span class="tx"><b>Фазилати зикр ва дуо</b><span>Оятҳо, ҳадисҳо ва шарҳи онҳо</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
   <h2 class="sec">Бахшҳо</h2>
   <div class="grid" id="homeCats"></div>
-  <button class="fzcard ds" id="libHome"><span class="fzi">◈</span><span class="tx"><b>Дарсҳо</b><span>Шарҳи китобҳо бо садои устодон: «Зикр ва дуо», «Дард ва даво», «Фиқҳи исломӣ», «Мадхал»</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
+  <button class="fzcard ds" id="libHome"><span class="fzi">◈</span><span class="tx"><b>Дарсҳо</b><span>Шарҳи китобҳо бо садои устодон: «Зикр ва дуо», «Дард ва даво», «Фиқҳи исломӣ», «Мадхал», «Иғосату-л-лаҳфон»</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>
   </div>
 </section>
 
@@ -698,9 +698,9 @@ function dwSync(root){const a=root.querySelector('audio');const hs=[...root.quer
     h.onclick=()=>{a.preload='auto';const go=()=>{a.currentTime=sec(h.dataset.t);a.play()};if(a.readyState>0)go();else{a.addEventListener('loadedmetadata',go,{once:true});a.load()}}});
   a.addEventListener('timeupdate',()=>{let cur=null;for(const h of hs)if(sec(h.dataset.t)<=a.currentTime+0.5)cur=h;hs.forEach(h=>h.classList.toggle('now',h===cur))})}
 
-const DSB={zd:'dars',dw:'dawa',fq:'fiqh',md:'madkhal'};let DSK='zd',DS=null,dsFrom='home',dsCur=0;const DSC={},DSD={};
+const DSB={zd:'dars',dw:'dawa',fq:'fiqh',md:'madkhal',lh:'lahfan'};let DSK='zd',DS=null,dsFrom='home',dsCur=0;const DSC={},DSD={};
 function loadDS(){return DSD[DSK]?Promise.resolve(DS=DSD[DSK]):fetch(DSB[DSK]+'/index.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>DS=DSD[DSK]=d)}
-function openDars(from,k){if(from)dsFrom=from;if(k)DSK=k;$('#dsH').textContent=({zd:'Зикр ва дуо',dw:'Дард ва даво',fq:'Фиқҳи исломӣ',md:'Мадхал ба улуми шаръӣ'})[DSK]||'Дарсҳо';show('dars');loadDS().then(drawDars).catch(()=>{$('#dsList').innerHTML='<p class="mute">Бор нашуд. Интернетро санҷед.</p>'})}
+function openDars(from,k){if(from)dsFrom=from;if(k)DSK=k;$('#dsH').textContent=({zd:'Зикр ва дуо',dw:'Дард ва даво',fq:'Фиқҳи исломӣ',md:'Мадхал ба улуми шаръӣ',lh:'Иғосату-л-лаҳфон'})[DSK]||'Дарсҳо';show('dars');loadDS().then(drawDars).catch(()=>{$('#dsList').innerHTML='<p class="mute">Бор нашуд. Интернетро санҷед.</p>'})}
 function drawDars(){const L=DS.lessons;
   $('#dsList').innerHTML=`<div class="dshero"><div class="b">${esc(DS.book)}</div>${DS.sub?`<div class="t">${esc(DS.sub)}</div>`:''}<div class="s">${esc(DS.sheikh)}</div>${DS.hon?`<div class="hn">${esc(DS.hon)}</div>`:''}${DS.note?`<div class="c" style="margin-top:6px;color:var(--mute);font-size:13px">${esc(DS.note)}</div>`:''}</div><div class="rows">`+L.map((x,i)=>`<button class="rowi" data-ds="${i}"><span class="num">${x.num||(i?i:'М')}</span><span class="tx"><b>${esc(x.n)}</b><span>${esc(x.title)}</span></span>${CHEV}</button>`).join('')+'</div>';
   $$('[data-ds]').forEach(b=>b.onclick=()=>openLesson(+b.dataset.ds))}
@@ -714,7 +714,7 @@ $('#libHome').onclick=()=>go('lib');
 $('#langBtn').textContent=LANG==='fa'?'Тоҷ':'دری';$('#sLang').value=LANG;
 const LIBG=[['Шайх Абдурраззоқ ал-Бадр','حَفِظَهُ اللهُ',[['zd','Дарсҳои «Зикр ва дуо»','Шарҳи китоби «Аз-зикр ва-д-дуъо»']]],
  ['Устод Муҳаммад Ворис Муниб','حَفِظَهُ اللهُ',[['dw','«Дард ва даво»','Китоби Имом Ибнул-Қаййим رَحِمَهُ اللهُ'],['fq','Фиқҳи исломӣ','Фазилати илм ва дарсҳои фиқҳ']]],
- ['Устод Абӯабдурраҳмон','حَفِظَهُ اللهُ',[['md','Мадхал ба улуми шаръӣ','Китоби «Мадхал ило улум-иш-шариъа»']]]];
+ ['Устод Абӯабдурраҳмон','حَفِظَهُ اللهُ',[['lh','Иғосату-л-лаҳфон','Китоби Имом Ибнул-Қаййим رَحِمَهُ اللهُ дар бораи дил ва домҳои шайтон'],['md','Мадхал ба улуми шаръӣ','Китоби «Мадхал ило улум-иш-шариъа»']]]];
 function renderLib(){$('#libBody').innerHTML=LIBG.map(([t,h,B])=>`<h2 class="sec">${esc(t)} <span class="hon" style="font-size:14px">${h}</span></h2><div>${B.map(([k,b,d],i)=>`<button class="fzcard ds" data-lb="${k}"><span class="fzi">${i%2?'◆':'◈'}</span><span class="tx"><b>${esc(b)}</b><span>${esc(d)}<i data-lc="${k}" style="font-style:normal"></i></span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>`).join('')}</div>`).join('');
   $$('#libBody [data-lb]').forEach(b=>b.onclick=()=>openDars('lib',b.dataset.lb));
   Object.keys(DSB).forEach(k=>{(DSD[k]?Promise.resolve(DSD[k]):fetch(DSB[k]+'/index.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>DSD[k]=d)).then(d=>{const e=document.querySelector(`[data-lc="${k}"]`);if(e)e.textContent=' · '+d.lessons.length+' дарс'}).catch(()=>{})})}

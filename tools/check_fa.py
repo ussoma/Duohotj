@@ -39,7 +39,7 @@ for s in z['secs']:
     for i,(a,b) in enumerate(zip(s['items'],t['items'])):
         for k in('t','tg','src','sh'):cmp(f"fazl/{s['id']}/{i}/{k}",a.get(k,''),b.get(k,''),'fazl.'+k)
 js=(R/'fa.js').read_text(encoding='utf-8')
-for fd in('dars','dawa','fiqh','madkhal'):
+for fd in('dars','dawa','fiqh','madkhal','lahfan'):
     for l in J(fd+'/index.json')['lessons']:
         if "'"+l['title']+"'" not in js:err.append(f"{fd}/{l['id']}: сарлавҳа дар fa.js нест")
         p=R/fd/(l['id']+'.fa.html')
