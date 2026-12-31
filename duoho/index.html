@@ -518,8 +518,8 @@ applySet();
 /* ---------- navigation (with back stack) ---------- */
 let stack=[];
 /* омор: танҳо рақами тасодуфии дастгоҳ ва номи саҳифа; ном, IP ва матн сабт намешавад */
-const STATS='https://duohotj-stats.ussoma.workers.dev';let stLast='';
-function hit(p){try{if(location.hostname!=='ussoma.github.io'||p===stLast||!navigator.onLine)return;stLast=p;
+const STATS=location.hostname==='ussoma.github.io'?'https://duohotj-stats.ussoma.workers.dev':location.hostname.endsWith('.pages.dev')?'':null;let stLast='';
+function hit(p){try{if(STATS===null||p===stLast||!navigator.onLine)return;stLast=p;
   let id=localStorage.dq_uid;if(!/^[a-z0-9]{16,32}$/.test(id||'')){id=[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');localStorage.dq_uid=id}
   fetch(STATS+'/hit',{method:'POST',keepalive:true,credentials:'omit',body:JSON.stringify({id,p,l:(localStorage.dq_lang||'fa')==='fa'?'fa':'tg',a:matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||!!window.DuohoApp})}).catch(()=>{})}catch{}}
 function show(v){if(!['dua','dars1','admin','edit','dars'].includes(v))hit(v);$$('.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));const tab=['dua','admin','edit'].includes(v)?null:v;
