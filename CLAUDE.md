@@ -25,12 +25,14 @@
 - `android/` — рамзи барнома (WebView, бе китобхонаҳо). `.github/workflows/apk.yml` ҳангоми тағйири `android/` онро месозад, дар эмулятор месанҷад ва натиҷаро ба шохаи `apk-build` мегузорад (`apk/release-unsigned.apk`, расмҳо, `log.txt`).
 - APK-и нав: `versionCode`/`versionName` дар `android/app/build.gradle` → зиёд, push, аз `apk-build` гирифта бо `apksigner.jar` ва калиди соҳиб (`duoho.keystore`, танҳо дар дасти соҳиб; ба репо НАГУЗОРЕД) имзо, ба `duoho/app/Duohoi-saheh.apk` гузоштан ва `duoho/app.json` (`code`, `name`, `url`)-ро навсозӣ кардан. Бе ҳамон калид навсозӣ аз болои барномаи насбшуда мумкин нест.
 
-## Ҳаҷми сайт ва садоҳо (муҳим)
-GitHub Pages барои як сайт тақрибан 1 ГБ иҷозат медиҳад; репо бе `.git` ба ин ҳад расидааст (қариб ҳамааш садо). Бинобар ин садои `madkhal/md31` ба пеш дар Cloudflare аст: `https://duohoi-sado.pages.dev/madkhal/mdN.m4a` (бо розигии соҳиб, 31.12.2026).
-- Файлҳо дар шохаи `sado`-и ҳамин репо (папкаҳо: `madkhal/`, `dawa/`…; як файл то 100 МБ, беҳтараш 48 kbps моно m4a). Онро алоҳида clone кунед: `git clone --depth 1 -b sado URL sado`.
-- Баъд дар репои `ussoma/arabic-lessons-app` файли `duo-sado/version.txt`-ро тағйир диҳед ва push кунед: `.github/workflows/duo-sado.yml` ҳамаро ба Cloudflare мегузорад ва месанҷад.
-- Дар саҳифаи дарс `<audio … src="https://duohoi-sado.pages.dev/dawa/ddN.m4a">` нависед. `tools/madkhal_mk.py` инро худкор мекунад.
-- Файли нав бо номи нав: садо дар браузер як сол нигоҳ дошта мешавад.
+## Садоҳо — ТАНҲО дар Cloudflare (муҳим барои ҳар ду аккаунт)
+Аз 31.12.2026 бо хости соҳиб ҳамаи садоҳо (`madkhal/`, `dawa/`, `fiqh/`) дар `https://duohoi-sado.pages.dev/` ҳастанд, зеро GitHub Pages барои сайт тақрибан 1 ГБ ҷой дорад. Ба папкаи `duoho/` дар `main` файли `.m4a` НАГУЗОРЕД.
+Барои дарси нав:
+1. Садо: `ffmpeg -i IN -vn -map_metadata -1 -c:a aac -b:a 48k -ac 1 -movflags +faststart ddN.m4a` (то ~45 МБ).
+2. `git clone --depth 1 -b sado <ҳамин репо> sado`, файлро ба `sado/dawa/ddN.m4a` гузошта commit ва push ба шохаи `sado`.
+3. Дар репои `ussoma/arabic-lessons-app` файли `duo-sado/version.txt`-ро тағйир дода ба `main` push кунед → `.github/workflows/duo-sado.yml` ҳамаро ба Cloudflare мегузорад ва байт ба байт месанҷад (дар лог «ХАТО 0» бошад, ~4 дақиқа). Агар ин репо дастрас набошад, аз соҳиб дастрасӣ пурсед.
+4. Танҳо пас аз ин дарсро ба `main` push кунед: `<audio controls preload="none" src="https://duohoi-sado.pages.dev/dawa/ddN.m4a">`.
+- Садои ивазшударо бо номи нав гузоред (`ddN-2.m4a`): браузер садоро як сол нигоҳ медорад.
 
 ## Омори корбарон
 `hit(...)` дар `duoho/index.html` саҳифаҳои кушодашударо бе ном ба `https://duohotj-stats.ussoma.workers.dev` мефиристад (рамзи сервер: репои `ussoma/arabic-lessons-app`, папкаи `duo-stats/`). Соҳиб оморро дар ҳамон суроға бо пароли админ мебинад.
