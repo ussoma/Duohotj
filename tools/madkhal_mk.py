@@ -2,6 +2,7 @@ import re,sys
 # Сохтани дарси Мадхал: python3 tools/madkhal_mk.py tools/madkhal_src/md15.txt (ҳар сатр: навъ ¦ дарӣ ¦ тоҷикӣ)
 import os
 D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../duoho/madkhal/')
+SADO='https://duohoi-sado.pages.dev/' # садои md31 ба пеш дар Cloudflare (шохаи sado)
 P=lambda s:re.sub(r'\d',lambda m:'۰۱۲۳۴۵۶۷۸۹'[int(m[0])],s)
 HON=re.compile('(رَضِيَ اللهُ عَنْهُمَا|رَضِيَ اللهُ عَنْهُمْ|رَضِيَ اللهُ عَنْهَا|رَضِيَ اللهُ عَنْهُ|رَحِمَهُمُ اللهُ|رَحِمَهُ اللهُ|حَفِظَهُ اللهُ|عَلَيْهِمُ السَّلَامُ|عَلَيْهِ السَّلَامُ)')
 hon=lambda s:HON.sub(r'<span class="hon">\1</span>',s)
@@ -16,7 +17,7 @@ def build(src):
         for k in(0,1):
             f=(lambda s:hon(P(s))) if k==0 else hon
             try:
-                if t=='aud':s='<div class="aud"><div class="audt">'+('🎧 درس استاد (صدا)','🎧 Дарси устод (садо)')[k]+f'</div><audio controls preload="none" src="madkhal/{i}.m4a"></audio></div>'
+                if t=='aud':s='<div class="aud"><div class="audt">'+('🎧 درس استاد (صدا)','🎧 Дарси устод (садо)')[k]+f'</div><audio controls preload="none" src="{SADO if int(i[2:])>30 else ""}madkhal/{i}.m4a"></audio></div>'
                 elif t in('h2','p','h3'):s=f'<{t}>{f(r[k])}</{t}>'
                 elif t.startswith('t '):s=f'<h3 data-t="{t[2:]}">{f(r[k])}</h3>'
                 elif t=='ar':s=f'<div class="ar">{r[0]}</div>'
