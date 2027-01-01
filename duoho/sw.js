@@ -1,5 +1,5 @@
 /* Кор бе интернет: аввал интернет (ҳамеша нав), агар набошад ё суст бошад — нусхаи захирашуда. Садо захира намешавад. */
-const C='duoho-v279';
+const C='duoho-v280';
 const D='duoho-data';/* матни дарсҳо ва шрифтҳо: бо версияи нав пок намешавад */
 const SHELL=['./','index.html','app.js','manifest.json','icon.png','icon-192.png','duas.json','fazl.json','dz.json','fa.js','duas.fa.json','fazl.fa.json'];
 const SLOW=7000;
